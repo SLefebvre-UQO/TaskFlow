@@ -1,8 +1,8 @@
-# TaskFlow - Gestionnaire de Tâches en Ligne de Commande
+# TaskFlow - Gestionnaire de tâches en ligne de commande
 
-## 1. Présentation et Équipe
+## 1. Présentation et équipe
 
-**TaskFlow** est un outil interne développé en Java en ligne de commande pour la gestion et le suivi des tâches[cite: 2]. Cette première version pose le socle de l'application avec la fonctionnalité d'ajout de tâches.
+**TaskFlow** est un outil interne développé en Java en ligne de commande pour la gestion et le suivi des tâches. Cette première version pose le socle de l'application avec la fonctionnalité d'ajout de tâches.
 
 **Équipe de développement (Équipe 18) :**
 
@@ -14,7 +14,7 @@
 
 ---
 
-## 2. Fonctionnalités Disponibles
+## 2. Fonctionnalités disponibles
 
 À ce stade du projet, la fonctionnalité disponible est :
 
@@ -22,15 +22,15 @@
 
 ---
 
-## 3. Prérequis et Version du JDK
+## 3. Prérequis et version du JDK
 
 - **Langage / JDK :** Java 27 (ou version supérieure).
 - **Outils requis :** `javac` et `java` configurés dans le système.
-- **Dépendances :** Aucune bibliothèque externe (bibliothèque standard Java uniquement).
+- **Dépendances :** com.google.gson.Gson (Pour la gestion du format JSON).
 
 ---
 
-## 4. Instructions de Compilation et d'Exécution
+## 4. Instructions de compilation et d'exécution
 
 Depuis la racine du projet :
 
@@ -43,12 +43,12 @@ javac -d bin -encoding UTF-8  src/*.java
 ### Étape 2 : Exécution
 
 ```bash
-java -cp bin TaskFlowApp
+java -cp bin TaskFlow
 ```
 
 ---
 
-## 5. Exemple d'Utilisation
+## 5. Exemple d'utilisation
 
 ```text
 =================================
@@ -69,19 +69,19 @@ Succès : Tâche ajoutée avec l'identifiant 1.
 
 ---
 
-## 6. Emplacement et Format du Fichier de Données
+## 6. Emplacement et format du fichier de données
 
-- **Emplacement :** `./data/tasks.txt` (prévu pour les prochaines itérations de persistance).
-- **Format :** `ID|Titre|Priorité|Échéance|Statut`.
-
----
-
-## 7. Fonctionnement de la Sauvegarde et du Rechargement
-
-- _Note :_ La sauvegarde et le rechargement automatique sont prévus dans le cadre du développement de l'application
+- **Emplacement :** `./data/tasks.json` (prévu pour les prochaines itérations de persistance).
+- **Format :** Fichier en format JSON, permettant une transaction facile et rapide entre l'application et le système de persistance.
 
 ---
 
-## 8. Limites et Anomalies Connues
+## 7. Fonctionnement de la sauvegarde et du chargement
+
+- _Note :_ La sauvegarde et le chargement automatique sont prévus dans le cadre du développement de l'application
+
+---
+
+## 8. Limites et anomalies connues
 
 - La fonctionnalité de suppression, modification et affichage des tâches n'est pas encore implémentée.
