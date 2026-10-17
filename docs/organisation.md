@@ -81,7 +81,7 @@ Un élément est considéré comme « Terminé » sur le tableau de suivi unique
 
 - **[Sébatien Lefebvre]** : Auteur principal des récits **US-01** et **US-08** (Issues `#1`, `#8` / PRs associées).
 - **[Ramatoulaye Bah]** : Auteur principal des récits **US-02** et **US-03** (Issues `#2`, `#3` / PRs associées).
-- **[MEMBRE3]** : Auteur principal des récits **US-04** et **US-06** (Issues `#4`, `#6` / PRs associées).
+- **[Aissatou Billy Diallo]** : Auteur principal des récits **US-04** et **US-06** (Issues `#4`, `#6` / PRs associées).
 - **[MEMBRE4]** : Auteur principal des récits **US-05** et **US-07** (Issues `#5`, `#7` / PRs associées).
 - **[MEMBRE5]** : Auteur principal des récits **US-09** et **US-10** (Issues `#9`, `#10` / PRs associées).
 
