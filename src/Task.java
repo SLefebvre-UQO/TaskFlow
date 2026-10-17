@@ -104,7 +104,7 @@ public class Task {
   @Override
   public String toString() {
     String echeanceStr = (dueDate != null) ? dueDate.toString() : "Aucune";
-    return String.format("ID: %d | Titre: %s | Priorité: %s | Échéance: %s | Statut: %s",
+    return String.format("ID: %d\nTitre: %s\nPriorité: %s\nÉchéance: %s\nStatut: %s",
         id, title, priority, echeanceStr, status);
   }
 }

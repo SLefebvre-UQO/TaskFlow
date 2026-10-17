@@ -38,8 +38,8 @@ public class TaskFlow {
     }
 
     private void displayMenu() {
-        System.out.println("\n=================================");
-        System.out.println("       TASKFLOW - MENU           ");
+        System.out.println("=================================");
+        System.out.println("  TASKFLOW — Gestion des tâches  ");
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
         System.out.println("0. Quitter");
@@ -48,8 +48,8 @@ public class TaskFlow {
 
     private void addTask() {
         System.out.println("\n--- AJOUTER UNE TÂCHE ---");
-
         // Saisie du titre
+
         System.out.print("Titre de la tâche (obligatoire) : ");
         String titre = scanner.nextLine().trim();
         if (titre.isEmpty()) {
