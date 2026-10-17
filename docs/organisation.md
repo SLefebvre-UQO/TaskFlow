@@ -5,7 +5,7 @@
 - **Objectif du produit :** Livrer une première version fonctionnelle de l'application en ligne de commande TaskFlow en Java, permettant la gestion, le suivi, la persistance (sauvegarde/rechargement) des tâches et la validation rigoureuse des données.
 - **Membres de l'équipe et rôles :**
   - **[Sébastien Lefebvre]** – Coordination générale et suivi du dépôt GitHub.
-  - **[MEMBRE2]** – Gestion du Backlog et des Issues.
+  - **[Ramatoulaye Bah]** – Gestion du Backlog et des Issues.
   - **[Aissatou Billy Diallo]** – Développement et architecture technique.
   - **[MEMBRE4]** – Assurance qualité, tests et revues de code.
   - **[MEMBRE5]** – Documentation, vérifications et gestion des livrables.
