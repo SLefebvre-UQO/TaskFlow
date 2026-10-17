@@ -6,7 +6,7 @@
 - **Membres de l'équipe et rôles :**
   - **[Sébastien Lefebvre]** – Coordination générale et suivi du dépôt GitHub.
   - **[MEMBRE2]** – Gestion du Backlog et des Issues.
-  - **[MEMBRE3]** – Développement et architecture technique.
+  - **[Aissatou Billy Diallo]** – Développement et architecture technique.
   - **[MEMBRE4]** – Assurance qualité, tests et revues de code.
   - **[MEMBRE5]** – Documentation, vérifications et gestion des livrables.
 - **Règles de fonctionnement :**
