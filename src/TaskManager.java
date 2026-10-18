@@ -42,9 +42,6 @@ public class TaskManager {
 
   // Sauvegarde les tâches dans un fichier
   public void saveTasks() {
-    // Implémentation de la sauvegarde des tâches dans un fichier
-    // (Cette méthode peut être développée pour écrire les tâches dans un fichier
-    // texte ou JSON)
     System.out.println("\nSAUVEGARDE DES DONNÉES");
 
     Gson gson = new GsonBuilder().setPrettyPrinting().serializeNulls().create();
