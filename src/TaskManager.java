@@ -22,7 +22,7 @@ public class TaskManager {
   public void addTask(String title, Task.Priority priority, LocalDate dueDate) {
     // Validation supplémentaire de sécurité pour le titre
     if (title == null || title.trim().isEmpty()) {
-      System.out.println("Erreur : Le titre est obligatoire.");
+      System.out.println("\nErreur : Le titre est obligatoire.");
       return;
     }
 
@@ -30,7 +30,7 @@ public class TaskManager {
     Task newTask = new Task(nextId, title, priority, dueDate);
     tasks.add(newTask);
 
-    System.out.println("Succès : Tâche ajoutée avec l'identifiant " + nextId);
+    System.out.println("\nSuccès : Tâche ajoutée avec l'identifiant " + nextId);
     nextId++; // Incrémente l'identifiant pour la prochaine tâche
   }
 
@@ -44,7 +44,7 @@ public class TaskManager {
     // Implémentation de la sauvegarde des tâches dans un fichier
     // (Cette méthode peut être développée pour écrire les tâches dans un fichier
     // texte ou JSON)
-    System.out.println("SAUVEGARDE DES DONNÉES");
+    System.out.println("\nSAUVEGARDE DES DONNÉES");
 
     Gson gson = new GsonBuilder().setPrettyPrinting().create();
     String json = gson.toJson(tasks);
@@ -55,19 +55,21 @@ public class TaskManager {
 
   }
 
+  // Vérifie si le répertoire parent du fichier existe, sinon le crée.
   private boolean ensureParentDirectoryExists(String filename) {
     Path path = Paths.get(filename);
     if (!Files.exists(path.getParent())) {
       try {
         Files.createDirectories(path.getParent());
       } catch (IOException e) {
-        System.out.println("Erreur lors de la création du répertoire : " + e.getMessage());
+        System.out.println("\nErreur lors de la création du répertoire : " + e.getMessage());
         return false;
       }
     }
     return true;
   }
 
+  // Sauvegarde le contenu dans un fichier spécifié.
   private boolean saveToFile(String content, String filename) {
     try {
       if (!ensureParentDirectoryExists(filename)) {
@@ -75,11 +77,11 @@ public class TaskManager {
       }
       Files.write(Paths.get(filename), content.getBytes(StandardCharsets.UTF_8));
       System.out.println(
-          "Sauvegarde réussie : " + tasks.size() + " tâche" + (tasks.size() != 1 ? "s" : "") + " enregistrée"
+          "\nSauvegarde réussie : " + tasks.size() + " tâche" + (tasks.size() != 1 ? "s" : "") + " enregistrée"
               + (tasks.size() != 1 ? "s" : "") + ".");
       return true;
     } catch (IOException e) {
-      System.out.println("Erreur lors de la sauvegarde : " + e.getMessage());
+      System.out.println("\nErreur lors de la sauvegarde : " + e.getMessage());
       return false;
     }
   }
