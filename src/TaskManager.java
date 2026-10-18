@@ -29,6 +29,7 @@ public class TaskManager {
     // Création de la tâche (ID automatique, statut par défaut "À faire")
     Task newTask = new Task(nextId, title, priority, dueDate);
     tasks.add(newTask);
+    System.out.println("\nTâches actuelles : " + tasks.get(0));
 
     System.out.println("\nSuccès : Tâche ajoutée avec l'identifiant " + nextId);
     nextId++; // Incrémente l'identifiant pour la prochaine tâche
@@ -46,7 +47,7 @@ public class TaskManager {
     // texte ou JSON)
     System.out.println("\nSAUVEGARDE DES DONNÉES");
 
-    Gson gson = new GsonBuilder().setPrettyPrinting().create();
+    Gson gson = new GsonBuilder().setPrettyPrinting().serializeNulls().create();
     String json = gson.toJson(tasks);
 
     if (!saveToFile(json, JSON_FILE)) {
