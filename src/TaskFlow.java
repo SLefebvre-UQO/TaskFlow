@@ -1,0 +1,86 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.Scanner;
+
+public class TaskFlow {
+
+    private final TaskManager taskManager;
+    private final Scanner scanner;
+
+    public TaskFlow() {
+        this.taskManager = new TaskManager();
+        this.scanner = new Scanner(System.in);
+    }
+
+    public static void main(String[] args) {
+        TaskFlow app = new TaskFlow();
+        app.run();
+    }
+
+    public void run() {
+        boolean running = true;
+        while (running) {
+            displayMenu();
+            System.out.print("\nVotre choix : ");
+            String menuSelection = scanner.nextLine().trim();
+
+            switch (menuSelection) {
+                case "1":
+                    addTask();
+                    break;
+                case "0":
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Choix invalide. Veuillez saisir 1 ou 0.");
+            }
+        }
+    }
+
+    private void displayMenu() {
+        System.out.println("=================================");
+        System.out.println("  TASKFLOW — Gestion des tâches  ");
+        System.out.println("=================================");
+        System.out.println("1. Ajouter une tâche");
+        System.out.println("0. Quitter");
+        System.out.println("=================================");
+    }
+
+    private void addTask() {
+        System.out.println("\n--- AJOUTER UNE TÂCHE ---");
+        // Saisie du titre
+
+        System.out.print("Titre de la tâche (obligatoire) : ");
+        String titre = scanner.nextLine().trim();
+        if (titre.isEmpty()) {
+            System.out.println("Erreur : Le titre est obligatoire. Ajout annulé.");
+            return;
+        }
+
+        // Saisie de la priorité (Par défaut : NORMALE si omise)
+        System.out.print("Priorité [1: Basse, 2: Normale, 3: Élevée] (Défaut = 2) : ");
+        String prioritySelection = scanner.nextLine().trim();
+        Task.Priority priority = Task.Priority.NORMALE;
+        if ("1".equals(prioritySelection)) {
+            priority = Task.Priority.BASSE;
+        } else if ("3".equals(prioritySelection)) {
+            priority = Task.Priority.ELEVEE;
+        }
+
+        // Saisie de l'échéance facultative (AAAA-MM-JJ)
+        System.out.print("Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : ");
+        String dueDateSelection = scanner.nextLine().trim();
+        LocalDate dueDate = null;
+        if (!dueDateSelection.isEmpty()) {
+            try {
+                dueDate = LocalDate.parse(dueDateSelection);
+            } catch (DateTimeParseException e) {
+                System.out.println("Erreur : Format de date incorrect (AAAA-MM-JJ attendu). Ajout annulé.");
+                return;
+            }
+        }
+
+        // Appel au gestionnaire pour créer la tâche (ID auto et statut "À faire")
+        taskManager.addTask(titre, priority, dueDate);
+    }
+}
