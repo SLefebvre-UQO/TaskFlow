@@ -1,8 +1,15 @@
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.charset.StandardCharsets;
+import java.io.IOException;
+import com.google.gson.*;
 
 public class TaskManager {
+  private static final String JSON_FILE = "data/tasks.json";
   private List<Task> tasks;
   private int nextId;
 
@@ -30,5 +37,50 @@ public class TaskManager {
   // Retourne la liste de toutes les tâches gérées.
   public List<Task> getTasks() {
     return tasks;
+  }
+
+  // Sauvegarde les tâches dans un fichier
+  public void saveTasks() {
+    // Implémentation de la sauvegarde des tâches dans un fichier
+    // (Cette méthode peut être développée pour écrire les tâches dans un fichier
+    // texte ou JSON)
+    System.out.println("SAUVEGARDE DES DONNÉES");
+
+    Gson gson = new GsonBuilder().setPrettyPrinting().create();
+    String json = gson.toJson(tasks);
+
+    if (!saveToFile(json, JSON_FILE)) {
+      return;
+    }
+
+  }
+
+  private boolean ensureParentDirectoryExists(String filename) {
+    Path path = Paths.get(filename);
+    if (!Files.exists(path.getParent())) {
+      try {
+        Files.createDirectories(path.getParent());
+      } catch (IOException e) {
+        System.out.println("Erreur lors de la création du répertoire : " + e.getMessage());
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private boolean saveToFile(String content, String filename) {
+    try {
+      if (!ensureParentDirectoryExists(filename)) {
+        return false;
+      }
+      Files.write(Paths.get(filename), content.getBytes(StandardCharsets.UTF_8));
+      System.out.println(
+          "Sauvegarde réussie : " + tasks.size() + " tâche" + (tasks.size() != 1 ? "s" : "") + " enregistrée"
+              + (tasks.size() != 1 ? "s" : "") + ".");
+      return true;
+    } catch (IOException e) {
+      System.out.println("Erreur lors de la sauvegarde : " + e.getMessage());
+      return false;
+    }
   }
 }

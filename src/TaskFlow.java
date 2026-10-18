@@ -28,6 +28,9 @@ public class TaskFlow {
                 case "1":
                     addTask();
                     break;
+                case "6":
+                    taskManager.saveTasks();
+                    break;
                 case "0":
                     running = false;
                     break;
@@ -42,6 +45,7 @@ public class TaskFlow {
         System.out.println("  TASKFLOW — Gestion des tâches  ");
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
+        System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
     }
