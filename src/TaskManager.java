@@ -127,4 +127,24 @@ public class TaskManager {
       return false;
     }
   }
+
+    // Modifie la priorité d'une tâche à partir de son identifiant.
+  public boolean updateTaskPriority(int id, Task.Priority priority) {
+    if (priority == null) {
+      System.out.println("Erreur : la priorité est obligatoire.");
+      return false;
+    }
+
+    for (Task task : tasks) {
+      if (task.getId() == id) {
+        task.setPriority(priority);
+        System.out.println("Succès : la priorité de la tâche " + id
+            + " a été modifiée en " + priority + ".");
+        return true;
+      }
+    }
+
+    System.out.println("Erreur : aucune tâche trouvée avec l'identifiant " + id + ".");
+    return false;
+  }
 }
