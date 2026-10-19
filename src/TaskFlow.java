@@ -64,6 +64,10 @@ public class TaskFlow {
         // Saisie de la priorité (Par défaut : NORMALE si omise)
         System.out.print("Priorité [1: Basse, 2: Normale, 3: Élevée] (Défaut = 2) : ");
         String prioritySelection = scanner.nextLine().trim();
+        if (!prioritySelection.matches("^(|[1-3])$")) {
+            System.out.println("Erreur : Priorité invalide. Ajout annulé.");
+            return;
+        }
         Task.Priority priority = Task.Priority.NORMALE;
         if ("1".equals(prioritySelection)) {
             priority = Task.Priority.BASSE;
