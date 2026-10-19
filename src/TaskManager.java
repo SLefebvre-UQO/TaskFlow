@@ -14,9 +14,50 @@ public class TaskManager {
   private int nextId;
 
   public TaskManager() {
-    this.tasks = new ArrayList<>();
     this.nextId = 1; // Les identifiants commencent à 1
+    this.tasks = generateTaskList();
   }
+
+  // Génère une liste de tâches en chargeant le contenu du fichier JSON. Si le
+  // fichier n'existe pas, retourne une liste vide.
+  private List<Task> generateTaskList() {
+    // if (fileExists(JSON_FILE)) {
+    try {
+      System.out.println("\nChargement du fichier de données...");
+      String json = new String(Files.readAllBytes(Paths.get(JSON_FILE)), StandardCharsets.UTF_8);
+      Gson gson = new Gson();
+      Task[] taskArray = gson.fromJson(json, Task[].class);
+      List<Task> taskList = new ArrayList<>();
+      if (taskArray != null) {
+        for (Task task : taskArray) {
+          taskList.add(task);
+          // Met à jour nextId pour éviter les doublons d'identifiants
+          if (task.getId() >= nextId) {
+            nextId = task.getId() + 1;
+          }
+        }
+      }
+      System.out.println(taskList.size() + " tâche" + (taskList.size() != 1 ? "s" : "") + " chargée"
+          + (taskList.size() != 1 ? "s" : "")
+          + " avec succès.\n");
+      return taskList;
+    }
+    // } catch (IOException e) {
+    // System.out.println("\nErreur lors de la lecture du fichier JSON : " +
+    // e.getMessage());
+    // } catch (JsonSyntaxException e) {
+    // System.out.println("\nErreur de syntaxe JSON : " + e.getMessage());
+    // }
+    catch (Exception e) {
+      System.out.println("\nerreur");
+    }
+    return null;
+  }
+  // }
+  // System.out.println("\nAucun fichier de données trouvé.\nL'application démarre
+  // avec une liste vide.");
+  // return new ArrayList<>();
+  // }
 
   // Ajoute une nouvelle tâche avec un identifiant unique et le statut "À faire".
   public void addTask(String title, Task.Priority priority, LocalDate dueDate) {
@@ -29,7 +70,6 @@ public class TaskManager {
     // Création de la tâche (ID automatique, statut par défaut "À faire")
     Task newTask = new Task(nextId, title, priority, dueDate);
     tasks.add(newTask);
-    System.out.println("\nTâches actuelles : " + tasks.get(0));
 
     System.out.println("\nSuccès : Tâche ajoutée avec l'identifiant " + nextId);
     nextId++; // Incrémente l'identifiant pour la prochaine tâche
@@ -51,6 +91,12 @@ public class TaskManager {
       return;
     }
 
+  }
+
+  // Vérifie si le fichier spécifié existe.
+  private boolean fileExists(String filename) {
+    Path path = Paths.get(filename);
+    return Files.exists(path);
   }
 
   // Vérifie si le répertoire parent du fichier existe, sinon le crée.
