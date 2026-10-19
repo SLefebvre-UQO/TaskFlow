@@ -24,19 +24,22 @@ public class TaskFlow {
             System.out.print("\nVotre choix : ");
             String menuSelection = scanner.nextLine().trim();
 
-            switch (menuSelection) {
-                case "1":
-                    addTask();
-                    break;
-                case "6":
-                    taskManager.saveTasks();
-                    break;
-                case "0":
-                    running = false;
-                    break;
-                default:
-                    System.out.println("Choix invalide. Veuillez saisir 1 ou 0.");
-            }
+           switch (menuSelection) {
+    case "1":
+        addTask();
+        break;
+    case "2":
+        completeTask();
+        break;
+    case "6":
+        taskManager.saveTasks();
+        break;
+    case "0":
+        running = false;
+        break;
+    default:
+        System.out.println("Choix invalide. Veuillez saisir 1, 2, 6 ou 0.");
+}
         }
     }
 
@@ -45,6 +48,7 @@ public class TaskFlow {
         System.out.println("  TASKFLOW — Gestion des tâches  ");
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
+        System.out.println("2. Marquer une tâche comme terminée");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
@@ -91,4 +95,16 @@ public class TaskFlow {
         // Appel au gestionnaire pour créer la tâche (ID auto et statut "À faire")
         taskManager.addTask(titre, priority, dueDate);
     }
+
+    private void completeTask() {
+    System.out.print("Identifiant de la tâche à terminer : ");
+    String input = scanner.nextLine().trim();
+
+    try {
+        int id = Integer.parseInt(input);
+        taskManager.completeTask(id);
+    } catch (NumberFormatException e) {
+        System.out.println("Erreur : veuillez saisir un identifiant numérique.");
+    }
+}
 }
