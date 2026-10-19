@@ -21,43 +21,41 @@ public class TaskManager {
   // Génère une liste de tâches en chargeant le contenu du fichier JSON. Si le
   // fichier n'existe pas, retourne une liste vide.
   private List<Task> generateTaskList() {
-    // if (fileExists(JSON_FILE)) {
-    try {
-      System.out.println("\nChargement du fichier de données...");
-      String json = new String(Files.readAllBytes(Paths.get(JSON_FILE)), StandardCharsets.UTF_8);
-      Gson gson = new Gson();
-      Task[] taskArray = gson.fromJson(json, Task[].class);
-      List<Task> taskList = new ArrayList<>();
-      if (taskArray != null) {
-        for (Task task : taskArray) {
-          taskList.add(task);
-          // Met à jour nextId pour éviter les doublons d'identifiants
-          if (task.getId() >= nextId) {
-            nextId = task.getId() + 1;
+    if (fileExists(JSON_FILE)) {
+      try {
+        System.out.println("\nChargement du fichier de données...");
+        String json = new String(Files.readAllBytes(Paths.get(JSON_FILE)), StandardCharsets.UTF_8);
+        Gson gson = new Gson();
+        Task[] taskArray = gson.fromJson(json, Task[].class);
+        List<Task> taskList = new ArrayList<>();
+        if (taskArray != null) {
+          for (Task task : taskArray) {
+            taskList.add(task);
+            // Met à jour nextId pour éviter les doublons d'identifiants
+            if (task.getId() >= nextId) {
+              nextId = task.getId() + 1;
+            }
           }
         }
+        System.out.println(taskList.size() + " tâche" + (taskList.size() != 1 ? "s" : "") + " chargée"
+            + (taskList.size() != 1 ? "s" : "")
+            + " avec succès.\n");
+        return taskList;
       }
-      System.out.println(taskList.size() + " tâche" + (taskList.size() != 1 ? "s" : "") + " chargée"
-          + (taskList.size() != 1 ? "s" : "")
-          + " avec succès.\n");
-      return taskList;
+      // } catch (IOException e) {
+      // System.out.println("\nErreur lors de la lecture du fichier JSON : " +
+      // e.getMessage());
+      // } catch (JsonSyntaxException e) {
+      // System.out.println("\nErreur de syntaxe JSON : " + e.getMessage());
+      // }
+      catch (Exception e) {
+        System.out.println("\nerreur");
+      }
+
     }
-    // } catch (IOException e) {
-    // System.out.println("\nErreur lors de la lecture du fichier JSON : " +
-    // e.getMessage());
-    // } catch (JsonSyntaxException e) {
-    // System.out.println("\nErreur de syntaxe JSON : " + e.getMessage());
-    // }
-    catch (Exception e) {
-      System.out.println("\nerreur");
-    }
-    return null;
+    System.out.println("\nAucun fichier de données trouvé.\nL'application démarre avec une liste vide.");
+    return new ArrayList<>();
   }
-  // }
-  // System.out.println("\nAucun fichier de données trouvé.\nL'application démarre
-  // avec une liste vide.");
-  // return new ArrayList<>();
-  // }
 
   // Ajoute une nouvelle tâche avec un identifiant unique et le statut "À faire".
   public void addTask(String title, Task.Priority priority, LocalDate dueDate) {
