@@ -34,13 +34,12 @@ public class TaskManager {
           // Met à jour nextId pour éviter les doublons d'identifiants
           if (task.getId() >= nextId) {
             nextId = task.getId() + 1;
-            System.out.println("Nouvel identifiant mis à jour : " + nextId);
           }
         }
       }
       System.out.println(taskList.size() + " tâche" + (taskList.size() != 1 ? "s" : "") + " chargée"
           + (taskList.size() != 1 ? "s" : "")
-          + " avec succès.");
+          + " avec succès.\n");
       return taskList;
     }
     // } catch (IOException e) {
