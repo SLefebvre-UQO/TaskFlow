@@ -1,8 +1,8 @@
-import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.charset.StandardCharsets;
 import java.io.IOException;
@@ -42,12 +42,6 @@ public class TaskManager {
             + " avec succès.\n");
         return taskList;
       }
-      // } catch (IOException e) {
-      // System.out.println("\nErreur lors de la lecture du fichier JSON : " +
-      // e.getMessage());
-      // } catch (JsonSyntaxException e) {
-      // System.out.println("\nErreur de syntaxe JSON : " + e.getMessage());
-      // }
       catch (Exception e) {
         System.out.println("\nerreur");
       }
@@ -125,6 +119,17 @@ public class TaskManager {
     } catch (IOException e) {
       System.out.println("\nErreur lors de la sauvegarde : " + e.getMessage());
       return false;
+    }
+  }
+
+  public void afficherTaches() {
+    if (tasks.isEmpty()) {
+        System.out.println("Aucune tâche enregistrée.");
+    } else {
+        System.out.println("\n--- LISTE DES TÂCHES ---");
+        for (Task t : tasks) {
+            System.out.println(t);
+        }
     }
   }
 }
