@@ -103,8 +103,8 @@ public class Task {
   // Affichage clair de la tâche
   @Override
   public String toString() {
-    String echeanceStr = (dueDate != null) ? dueDate.toString() : "Aucune";
+    String dueDateStr = (dueDate != null) ? dueDate.toString() : "Aucune";
     return String.format("ID: %d\nTitre: %s\nPriorité: %s\nÉchéance: %s\nStatut: %s",
-        id, title, priority, echeanceStr, status);
+        id, title, priority, dueDateStr, status);
   }
 }

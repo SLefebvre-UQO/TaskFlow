@@ -29,16 +29,7 @@ public class TaskFlow {
                     addTask();
                     break;
                 case "2":
-                    taskManager.afficherTaches();
-                    break;
-                case "3":
-                    markTaskAsCompleted();
-                    break;
-                case "4":
-                    updateTaskPriority();
-                    break;
-                case "5":
-                    updateTaskDueDate();
+                    taskManager.displayTasks();
                     break;
                 case "6":
                     taskManager.saveTasks();
@@ -55,13 +46,10 @@ public class TaskFlow {
 
     private void displayMenu() {
         System.out.println("=================================");
-        System.out.println("   TASKFLOW — Gestion des tâches   ");
+        System.out.println("   TASKFLOW - Gestion des tâches   ");
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
         System.out.println("2. Afficher les tâches");
-        System.out.println("3. Marquer une tâche comme terminée");
-        System.out.println("4. Modifier la priorité d'une tâche");
-        System.out.println("5. Gérer l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
@@ -102,58 +90,5 @@ public class TaskFlow {
         }
 
         taskManager.addTask(titre, priority, dueDate);
-    }
-
-    private void markTaskAsCompleted() {
-        System.out.println("\n--- MARQUER UNE TÂCHE COMME TERMINÉE ---");
-        System.out.print("Entrez l'ID de la tâche à marquer comme terminée : ");
-        try {
-            int id = Integer.parseInt(scanner.nextLine().trim());
-            taskManager.marquerTacheCommeTerminee(id);
-        } catch (NumberFormatException e) {
-            System.out.println("Erreur : ID invalide (un nombre entier est attendu).");
-        }
-    }
-
-    private void updateTaskPriority() {
-        System.out.println("\n--- MODIFIER LA PRIORITÉ D'UNE TÂCHE ---");
-        System.out.print("Entrez l'ID de la tâche : ");
-        try {
-            int id = Integer.parseInt(scanner.nextLine().trim());
-            System.out.print("Nouvelle priorité [1: Basse, 2: Normale, 3: Élevée] : ");
-            String choixPrio = scanner.nextLine().trim();
-            
-            Task.Priority nouvellePriorite = Task.Priority.NORMALE;
-            if ("1".equals(choixPrio)) {
-                nouvellePriorite = Task.Priority.BASSE;
-            } else if ("3".equals(choixPrio)) {
-                nouvellePriorite = Task.Priority.ELEVEE;
-            }
-
-            taskManager.modifierPrioriteTache(id, nouvellePriorite);
-        } catch (NumberFormatException e) {
-            System.out.println("Erreur : ID invalide.");
-        }
-    }
-
-    private void updateTaskDueDate() {
-        System.out.println("\n--- GÉRER L'ÉCHÉANCE D'UNE TÂCHE ---");
-        System.out.print("Entrez l'ID de la tâche : ");
-        try {
-            int id = Integer.parseInt(scanner.nextLine().trim());
-            System.out.print("Nouvelle échéance (AAAA-MM-JJ, ou vide pour supprimer) : ");
-            String dateStr = scanner.nextLine().trim();
-            
-            LocalDate nouvelleEcheance = null;
-            if (!dateStr.isEmpty()) {
-                nouvelleEcheance = LocalDate.parse(dateStr);
-            }
-
-            taskManager.modifierEcheanceTache(id, nouvelleEcheance);
-        } catch (NumberFormatException e) {
-            System.out.println("Erreur : ID invalide.");
-        } catch (DateTimeParseException e) {
-            System.out.println("Erreur : Format de date incorrect (AAAA-MM-JJ attendu).");
-        }
     }
 }
