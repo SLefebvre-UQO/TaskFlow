@@ -28,23 +28,28 @@ public class TaskFlow {
                 case "1":
                     addTask();
                     break;
+                case "2":
+                    taskManager.displayTasks();
+                    break;
                 case "6":
                     taskManager.saveTasks();
                     break;
                 case "0":
                     running = false;
+                    System.out.println("Au revoir !");
                     break;
                 default:
-                    System.out.println("Choix invalide. Veuillez saisir 1 ou 0.");
+                    System.out.println("Choix invalide. Veuillez réessayer.");
             }
         }
     }
 
     private void displayMenu() {
         System.out.println("=================================");
-        System.out.println("  TASKFLOW — Gestion des tâches  ");
+        System.out.println("   TASKFLOW - Gestion des tâches   ");
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
+        System.out.println("2. Afficher les tâches");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
@@ -52,8 +57,6 @@ public class TaskFlow {
 
     private void addTask() {
         System.out.println("\n--- AJOUTER UNE TÂCHE ---");
-        // Saisie du titre
-
         System.out.print("Titre de la tâche (obligatoire) : ");
         String titre = scanner.nextLine().trim();
         if (titre.isEmpty()) {
@@ -61,7 +64,6 @@ public class TaskFlow {
             return;
         }
 
-        // Saisie de la priorité (Par défaut : NORMALE si omise)
         System.out.print("Priorité [1: Basse, 2: Normale, 3: Élevée] (Défaut = 2) : ");
         String prioritySelection = scanner.nextLine().trim();
         if (!prioritySelection.matches("^(|[1-3])$")) {
@@ -75,7 +77,6 @@ public class TaskFlow {
             priority = Task.Priority.ELEVEE;
         }
 
-        // Saisie de l'échéance facultative (AAAA-MM-JJ)
         System.out.print("Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : ");
         String dueDateSelection = scanner.nextLine().trim();
         LocalDate dueDate = null;
@@ -88,7 +89,6 @@ public class TaskFlow {
             }
         }
 
-        // Appel au gestionnaire pour créer la tâche (ID auto et statut "À faire")
         taskManager.addTask(titre, priority, dueDate);
     }
 }
