@@ -14,7 +14,16 @@ public class TaskFlow {
 
     public static void main(String[] args) {
         TaskFlow app = new TaskFlow();
-        app.run();
+
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("\nFermeture de TaskFlow.");
+            System.out.println("Au revoir !");
+        }));
+        try {
+            app.run();
+        } catch (Exception e) {
+            app.stop();
+        }
     }
 
     public void run() {
@@ -36,12 +45,15 @@ public class TaskFlow {
                     break;
                 case "0":
                     running = false;
-                    System.out.println("Au revoir !");
                     break;
                 default:
                     System.out.println("Choix invalide. Veuillez réessayer.");
             }
         }
+    }
+
+    private void stop() {
+        this.scanner.close();
     }
 
     private void displayMenu() {
