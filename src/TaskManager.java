@@ -40,15 +40,10 @@ public class TaskManager {
                         + (taskList.size() != 1 ? "s" : "")
                         + " avec succès.\n");
                 return taskList;
-            }
-            // } catch (IOException e) {
-            // System.out.println("\nErreur lors de la lecture du fichier JSON : " +
-            // e.getMessage());
-            // } catch (JsonSyntaxException e) {
-            // System.out.println("\nErreur de syntaxe JSON : " + e.getMessage());
-            // }
-            catch (Exception e) {
-                System.out.println("\nerreur");
+            } catch (Exception e) {
+                System.out.println("\nErreur : le fichier de données est illisible ou mal formé.");
+                System.out.println("Démarrage interrompu. Le fichier n'a pas été modifié.");
+                System.exit(1);
             }
 
         }
