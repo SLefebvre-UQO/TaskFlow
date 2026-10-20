@@ -7,129 +7,138 @@ import java.nio.file.Paths;
 import java.nio.charset.StandardCharsets;
 import java.io.IOException;
 import com.google.gson.*;
+import com.google.gson.reflect.TypeToken;
+import java.lang.reflect.Type;
 
 public class TaskManager {
-  private static final String JSON_FILE = "data/tasks.json";
-  private List<Task> tasks;
-  private int nextId;
+    private List<Task> tasks;
+    private int nextId;
+    private final String FILE_PATH = "tasks.json";
+    private final Gson gson;
 
-  public TaskManager() {
-    this.nextId = 1; // Les identifiants commencent à 1
-    this.tasks = generateTaskList();
-  }
+    public TaskManager() {
+        this.gson = new GsonBuilder()
+                .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+                .setPrettyPrinting()
+                .create();
+        this.tasks = new ArrayList<>();
+        loadTasks();
+        initNextId();
+    }
 
-  // Génère une liste de tâches en chargeant le contenu du fichier JSON. Si le
-  // fichier n'existe pas, retourne une liste vide.
-  private List<Task> generateTaskList() {
-    if (fileExists(JSON_FILE)) {
-      try {
-        System.out.println("\nChargement du fichier de données...");
-        String json = new String(Files.readAllBytes(Paths.get(JSON_FILE)), StandardCharsets.UTF_8);
-        Gson gson = new Gson();
-        Task[] taskArray = gson.fromJson(json, Task[].class);
-        List<Task> taskList = new ArrayList<>();
-        if (taskArray != null) {
-          for (Task task : taskArray) {
-            taskList.add(task);
-            // Met à jour nextId pour éviter les doublons d'identifiants
-            if (task.getId() >= nextId) {
-              nextId = task.getId() + 1;
+    private void initNextId() {
+        int maxId = 0;
+        if (tasks != null) {
+            for (Task t : tasks) {
+                if (t.getId() > maxId) {
+                    maxId = t.getId();
+                }
             }
-          }
         }
-        System.out.println(taskList.size() + " tâche" + (taskList.size() != 1 ? "s" : "") + " chargée"
-            + (taskList.size() != 1 ? "s" : "")
-            + " avec succès.\n");
-        return taskList;
-      }
-      catch (Exception e) {
-        System.out.println("\nerreur");
-      }
-
-    }
-    System.out.println("\nAucun fichier de données trouvé.\nL'application démarre avec une liste vide.");
-    return new ArrayList<>();
-  }
-
-  // Ajoute une nouvelle tâche avec un identifiant unique et le statut "À faire".
-  public void addTask(String title, Task.Priority priority, LocalDate dueDate) {
-    // Validation supplémentaire de sécurité pour le titre
-    if (title == null || title.trim().isEmpty()) {
-      System.out.println("\nErreur : Le titre est obligatoire.");
-      return;
+        this.nextId = maxId + 1;
     }
 
-    // Création de la tâche (ID automatique, statut par défaut "À faire")
-    Task newTask = new Task(nextId, title, priority, dueDate);
-    tasks.add(newTask);
+    // AFFICHAGE EN TABLEAU (ID, Titre, Priorité, Échéance, Statut)
+    public void afficherTaches() {
+        System.out.println("\nLISTE DES TÂCHES\n");
+        System.out.printf("%-4s %-35s %-12s %-12s %-12s%n", "ID", "Titre", "Priorité", "Échéance", "Statut");
 
-    System.out.println("\nSuccès : Tâche ajoutée avec l'identifiant " + nextId);
-    nextId++; // Incrémente l'identifiant pour la prochaine tâche
-  }
-
-  // Retourne la liste de toutes les tâches gérées.
-  public List<Task> getTasks() {
-    return tasks;
-  }
-
-  // Sauvegarde les tâches dans un fichier
-  public void saveTasks() {
-    System.out.println("\nSAUVEGARDE DES DONNÉES");
-
-    Gson gson = new GsonBuilder().setPrettyPrinting().serializeNulls().create();
-    String json = gson.toJson(tasks);
-
-    if (!saveToFile(json, JSON_FILE)) {
-      return;
+        if (tasks == null || tasks.isEmpty()) {
+            System.out.println("Aucune tâche enregistrée.");
+        } else {
+            for (Task t : tasks) {
+                String echeanceStr = (t.getDueDate() != null) ? t.getDueDate().toString() : "Aucune";
+                String statutStr = (t.getStatus() != null) ? t.getStatus().toString() : "À faire";
+                
+                System.out.printf("%-4d %-35s %-12s %-12s %-12s%n", 
+                    t.getId(), 
+                    t.getTitle(), 
+                    t.getPriority().toString(), 
+                    echeanceStr, 
+                    statutStr
+                );
+            }
+        }
+        
+        int total = (tasks != null) ? tasks.size() : 0;
+        System.out.println("\nNombre de tâches : " + total);
     }
 
-  }
-
-  // Vérifie si le fichier spécifié existe.
-  private boolean fileExists(String filename) {
-    Path path = Paths.get(filename);
-    return Files.exists(path);
-  }
-
-  // Vérifie si le répertoire parent du fichier existe, sinon le crée.
-  private boolean ensureParentDirectoryExists(String filename) {
-    Path path = Paths.get(filename);
-    if (!Files.exists(path.getParent())) {
-      try {
-        Files.createDirectories(path.getParent());
-      } catch (IOException e) {
-        System.out.println("\nErreur lors de la création du répertoire : " + e.getMessage());
-        return false;
-      }
+    public void addTask(String title, Task.Priority priority, LocalDate dueDate) {
+        Task newTask = new Task(nextId++, title, priority, dueDate);
+        tasks.add(newTask);
+        System.out.println("Tâche ajoutée avec succès ! (ID: " + newTask.getId() + ")");
+        saveTasks();
     }
-    return true;
-  }
 
-  // Sauvegarde le contenu dans un fichier spécifié.
-  private boolean saveToFile(String content, String filename) {
-    try {
-      if (!ensureParentDirectoryExists(filename)) {
-        return false;
-      }
-      Files.write(Paths.get(filename), content.getBytes(StandardCharsets.UTF_8));
-      System.out.println(
-          "\nSauvegarde réussie : " + tasks.size() + " tâche" + (tasks.size() != 1 ? "s" : "") + " enregistrée"
-              + (tasks.size() != 1 ? "s" : "") + ".");
-      return true;
-    } catch (IOException e) {
-      System.out.println("\nErreur lors de la sauvegarde : " + e.getMessage());
-      return false;
-    }
-  }
-
-  public void afficherTaches() {
-    if (tasks.isEmpty()) {
-        System.out.println("Aucune tâche enregistrée.");
-    } else {
-        System.out.println("\n--- LISTE DES TÂCHES ---");
-        for (Task t : tasks) {
-            System.out.println(t);
+    public void marquerTacheCommeTerminee(int id) {
+        Task task = trouverTacheParId(id);
+        if (task != null) {
+            task.setStatus(Task.Status.TERMINEE);
+            System.out.println("Tâche ID " + id + " marquée comme terminée avec succès !");
+            saveTasks();
+        } else {
+            System.out.println("Aucune tâche trouvée avec l'ID " + id);
         }
     }
-  }
+
+    public void modifierPrioriteTache(int id, Task.Priority nouvellePriorite) {
+        Task task = trouverTacheParId(id);
+        if (task != null) {
+            task.setPriority(nouvellePriorite);
+            System.out.println("Priorité mise à jour avec succès pour la tâche ID " + id);
+            saveTasks();
+        } else {
+            System.out.println("Aucune tâche trouvée avec l'ID " + id);
+        }
+    }
+
+    public void modifierEcheanceTache(int id, LocalDate nouvelleEcheance) {
+        Task task = trouverTacheParId(id);
+        if (task != null) {
+            task.setDueDate(nouvelleEcheance);
+            System.out.println("Échéance mise à jour avec succès pour la tâche ID " + id);
+            saveTasks();
+        } else {
+            System.out.println("Aucune tâche trouvée avec l'ID " + id);
+        }
+    }
+
+    private Task trouverTacheParId(int id) {
+        if (tasks != null) {
+            for (Task t : tasks) {
+                if (t.getId() == id) {
+                    return t;
+                }
+            }
+        }
+        return null;
+    }
+
+    public void saveTasks() {
+        try {
+            String json = gson.toJson(tasks);
+            Files.writeString(Paths.get(FILE_PATH), json, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la sauvegarde : " + e.getMessage());
+        }
+    }
+
+    public void loadTasks() {
+        Path path = Paths.get(FILE_PATH);
+        if (Files.exists(path)) {
+            try {
+                String json = Files.readString(path, StandardCharsets.UTF_8);
+                Type taskListType = new TypeToken<ArrayList<Task>>(){}.getType();
+                tasks = gson.fromJson(json, taskListType);
+                if (tasks == null) {
+                    tasks = new ArrayList<>();
+                }
+            } catch (IOException e) {
+                tasks = new ArrayList<>();
+            }
+        } else {
+            tasks = new ArrayList<>();
+        }
+    }
 }
