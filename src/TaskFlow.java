@@ -15,7 +15,17 @@ public class TaskFlow {
 
     public static void main(String[] args) {
         TaskFlow app = new TaskFlow();
-        app.run();
+
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("\nFermeture de TaskFlow.");
+            System.out.println("Au revoir !");
+        }));
+
+        try {
+            app.run();
+        } catch (Exception e) {
+            app.stop();
+        }
     }
 
     public void run() {
@@ -30,6 +40,9 @@ public class TaskFlow {
                 case "1":
                     addTask();
                     break;
+                case "2":
+                    taskManager.displayTasks();
+                    break;
                 case "3":
                     updateTaskPriority();
                     break;
@@ -40,22 +53,25 @@ public class TaskFlow {
                     running = false;
                     break;
                 default:
-                    System.out.println(
-                        "Choix invalide. Veuillez saisir 1, 3, 6 ou 0."
-                    );
+                    System.out.println("Choix invalide. Veuillez réessayer.");
             }
         }
     }
 
+    private void stop() {
+        this.scanner.close();
+    }
+
     private void displayMenu() {
-        System.out.println("==============================");
+        System.out.println("=================================");
         System.out.println("   TASKFLOW - Gestion des tâches");
-        System.out.println("==============================");
+        System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
+        System.out.println("2. Afficher les tâches");
         System.out.println("3. Modifier la priorité d'une tâche");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
-        System.out.println("==============================");
+        System.out.println("=================================");
     }
 
     private void addTask() {
