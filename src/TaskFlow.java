@@ -44,9 +44,6 @@ public class TaskFlow {
                     taskManager.displayTasks();
                     completeTask();
                     break;
-                case "3":
-                    updateTaskPriority();
-                    break;
                 case "6":
                     taskManager.saveTasks();
                     break;
@@ -69,7 +66,6 @@ public class TaskFlow {
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
         System.out.println("2. Afficher les tâches / terminer une tâche");
-        System.out.println("3. Modifier la priorité d'une tâche");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
@@ -145,47 +141,5 @@ public class TaskFlow {
                 "Erreur : veuillez saisir un identifiant numérique."
             );
         }
-    }
-
-    private void updateTaskPriority() {
-        System.out.print("Identifiant de la tâche : ");
-        String input = scanner.nextLine().trim();
-
-        int id;
-
-        try {
-            id = Integer.parseInt(input);
-        } catch (NumberFormatException e) {
-            System.out.println(
-                "Erreur : veuillez saisir un identifiant numérique."
-            );
-            return;
-        }
-
-        System.out.println("Nouvelle priorité :");
-        System.out.println("1. Basse");
-        System.out.println("2. Normale");
-        System.out.println("3. Élevée");
-        System.out.print("Votre choix : ");
-
-        String prioritySelection = scanner.nextLine().trim();
-        Task.Priority priority;
-
-        switch (prioritySelection) {
-            case "1":
-                priority = Task.Priority.BASSE;
-                break;
-            case "2":
-                priority = Task.Priority.NORMALE;
-                break;
-            case "3":
-                priority = Task.Priority.ELEVEE;
-                break;
-            default:
-                System.out.println("Erreur : choix de priorité invalide.");
-                return;
-        }
-
-        taskManager.updateTaskPriority(id, priority);
     }
 }
