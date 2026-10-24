@@ -42,6 +42,8 @@ public class TaskFlow {
                     break;
                 case "2":
                     taskManager.displayTasks();
+                    break;
+                case "3":
                     completeTask();
                     break;
                 case "6":
@@ -65,7 +67,8 @@ public class TaskFlow {
         System.out.println("   TASKFLOW - Gestion des tâches");
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
-        System.out.println("2. Afficher les tâches / terminer une tâche");
+        System.out.println("2. Afficher les tâches");
+        System.out.println("3. Marquer une tâche comme terminée");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
