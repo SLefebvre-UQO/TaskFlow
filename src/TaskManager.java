@@ -88,21 +88,60 @@ public class TaskManager {
         return tasks;
     }
 
-    public boolean completeTask(int id) {
-        for (Task task : tasks) {
-            if (task.getId() == id) {
-                task.setStatus(Task.Status.TERMINEE);
-                System.out.println(
-                    "Succès : La tâche " + id + " est terminée."
-                );
-                return true;
+    // Méthode utilitaire de recherche par ID (sécurisée US5)
+    public Task trouverTacheParId(int id) {
+        if (tasks != null) {
+            for (Task t : tasks) {
+                if (t.getId() == id) {
+                    return t;
+                }
             }
+        }
+        return null;
+    }
+
+    public boolean completeTask(int id) {
+        Task task = trouverTacheParId(id);
+        if (task != null) {
+            task.setStatus(Task.Status.TERMINEE);
+            System.out.println(
+                "Succès : La tâche " + id + " est terminée."
+            );
+            return true;
         }
 
         System.out.println(
             "Erreur : Aucune tâche trouvée avec l'identifiant " + id + "."
         );
         return false;
+    }
+
+    // --- NOUVELLE MÉTHODE US7 : Gérer la date d'échéance ---
+    public boolean updateTaskDueDate(int id, String dateStr) {
+        Task task = trouverTacheParId(id);
+        
+        if (task == null) {
+            System.out.println("Erreur : Aucune tâche trouvée avec l'identifiant " + id + ".");
+            return false;
+        }
+
+        // Permet de retirer l'échéance existante si l'utilisateur le souhaite
+        if (dateStr == null || dateStr.trim().equalsIgnoreCase("aucun") || dateStr.trim().isEmpty()) {
+            task.setDueDate(null);
+            System.out.println("Succès : La date d'échéance a été retirée pour la tâche " + id + ".");
+            return true;
+        }
+
+        // Intercepte et signale les erreurs de format de date (Critères i & iii)
+        try {
+            LocalDate newDate = LocalDate.parse(dateStr.trim());
+            task.setDueDate(newDate);
+            System.out.println("Succès : Date d'échéance mise à jour au " + newDate + " pour la tâche " + id + ".");
+            return true;
+        } catch (Exception e) {
+            System.out.println("Erreur : Format de date invalide. Veuillez utiliser le format AAAA-MM-JJ.");
+            return false;
+        }
     }
 
     public void displayTasks() {
