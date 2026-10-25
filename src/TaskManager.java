@@ -1,6 +1,5 @@
 
 import java.nio.file.Path;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.nio.file.Files;
@@ -67,15 +66,14 @@ public class TaskManager {
 
     public void addTask(
         String title,
-        Task.Priority priority,
-        LocalDate dueDate
+        Task.Priority priority
     ) {
         if (title == null || title.trim().isEmpty()) {
             System.out.println("\nErreur : Le titre est obligatoire.");
             return;
         }
 
-        Task newTask = new Task(nextId, title, priority, dueDate);
+        Task newTask = new Task(nextId, title, priority);
         tasks.add(newTask);
 
         System.out.println(
@@ -116,39 +114,11 @@ public class TaskManager {
         return false;
     }
 
-    // --- NOUVELLE MÉTHODE US7 : Gérer la date d'échéance ---
-    public boolean updateTaskDueDate(int id, String dateStr) {
-        Task task = trouverTacheParId(id);
-        
-        if (task == null) {
-            System.out.println("Erreur : Aucune tâche trouvée avec l'identifiant " + id + ".");
-            return false;
-        }
-
-        // Permet de retirer l'échéance existante si l'utilisateur le souhaite
-        if (dateStr == null || dateStr.trim().equalsIgnoreCase("aucun") || dateStr.trim().isEmpty()) {
-            task.setDueDate(null);
-            System.out.println("Succès : La date d'échéance a été retirée pour la tâche " + id + ".");
-            return true;
-        }
-
-        // Intercepte et signale les erreurs de format de date (Critères i & iii)
-        try {
-            LocalDate newDate = LocalDate.parse(dateStr.trim());
-            task.setDueDate(newDate);
-            System.out.println("Succès : Date d'échéance mise à jour au " + newDate + " pour la tâche " + id + ".");
-            return true;
-        } catch (Exception e) {
-            System.out.println("Erreur : Format de date invalide. Veuillez utiliser le format AAAA-MM-JJ.");
-            return false;
-        }
-    }
-
     public void displayTasks() {
         System.out.println("\nLISTE DES TÂCHES\n");
         System.out.printf(
-            "%-4s %-35s %-12s %-12s %-12s%n",
-            "ID", "Titre", "Priorité", "Échéance", "Statut"
+            "%-4s %-35s %-12s %-12s%n",
+            "ID", "Titre", "Priorité", "Statut"
         );
 
         if (tasks == null || tasks.isEmpty()) {
@@ -156,13 +126,10 @@ public class TaskManager {
         } else {
             for (Task t : tasks) {
                 System.out.printf(
-                    "%-4d %-35s %-12s %-12s %-12s%n",
+                    "%-4d %-35s %-12s %-12s%n",
                     t.getId(),
                     t.getTitle(),
                     t.getPriority(),
-                    t.getDueDate() != null
-                        ? t.getDueDate().toString()
-                        : "Aucune",
                     t.getStatus()
                 );
             }

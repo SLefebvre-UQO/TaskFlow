@@ -1,5 +1,3 @@
-import java.time.LocalDate;
-
 public class Task {
 
   public enum Priority {
@@ -39,18 +37,16 @@ public class Task {
   private int id;
   private String title;
   private Priority priority;
-  private LocalDate dueDate; // Peut être null si aucune échéance n'est précisée
   private Status status;
 
   /**
    * Constructeur pour une nouvelle tâche (génère automatiquement le statut "À
    * faire" et la priorité par défaut si besoin).
    */
-  public Task(int id, String title, Priority priority, LocalDate dueDate) {
+  public Task(int id, String title, Priority priority) {
     this.id = id;
     setTitle(title);
     this.priority = (priority != null) ? priority : Priority.NORMALE;
-    this.dueDate = dueDate;
     this.status = Status.A_FAIRE;
   }
 
@@ -82,14 +78,6 @@ public class Task {
     }
   }
 
-  public LocalDate getDueDate() {
-    return dueDate;
-  }
-
-  public void setDueDate(LocalDate dueDate) {
-    this.dueDate = dueDate; // Peut être null (pas d'échéance)
-  }
-
   public Status getStatus() {
     return status;
   }
@@ -103,8 +91,7 @@ public class Task {
   // Affichage clair de la tâche
   @Override
   public String toString() {
-    String dueDateStr = (dueDate != null) ? dueDate.toString() : "Aucune";
-    return String.format("ID: %d\nTitre: %s\nPriorité: %s\nÉchéance: %s\nStatut: %s",
-        id, title, priority, dueDateStr, status);
+    return String.format("ID: %d\nTitre: %s\nPriorité: %s\nStatut: %s",
+        id, title, priority, status);
   }
 }
