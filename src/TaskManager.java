@@ -84,6 +84,27 @@ public class TaskManager {
         nextId++;
     }
 
+    public List<Task> getTasks() {
+        return tasks;
+    }
+
+    public boolean completeTask(int id) {
+        for (Task task : tasks) {
+            if (task.getId() == id) {
+                task.setStatus(Task.Status.TERMINEE);
+                System.out.println(
+                    "Succès : La tâche " + id + " est terminée."
+                );
+                return true;
+            }
+        }
+
+        System.out.println(
+            "Erreur : Aucune tâche trouvée avec l'identifiant " + id + "."
+        );
+        return false;
+    }
+
     public void displayTasks() {
         System.out.println("\nLISTE DES TÂCHES\n");
         System.out.printf(
@@ -172,6 +193,7 @@ public class TaskManager {
             return false;
         }
     }
+
 
     public boolean updateTaskPriority(int id, Task.Priority priority) {
         if (priority == null) {

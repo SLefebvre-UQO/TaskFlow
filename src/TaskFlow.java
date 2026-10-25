@@ -69,6 +69,7 @@ public class TaskFlow {
         System.out.println("1. Ajouter une tâche");
         System.out.println("2. Afficher les tâches");
         System.out.println("3. Modifier la priorité d'une tâche");
+        System.out.println("3. Marquer une tâche comme terminée");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
@@ -76,10 +77,8 @@ public class TaskFlow {
 
     private void addTask() {
         System.out.println("\n--- AJOUTER UNE TÂCHE ---");
-
         System.out.print("Titre de la tâche (obligatoire) : ");
         String titre = scanner.nextLine().trim();
-
         if (titre.isEmpty()) {
             System.out.println(
                 "Erreur : Le titre est obligatoire. Ajout annulé."
@@ -125,6 +124,7 @@ public class TaskFlow {
         taskManager.addTask(titre, priority, dueDate);
     }
 
+    
     private void updateTaskPriority() {
         System.out.print("Identifiant de la tâche : ");
         String input = scanner.nextLine().trim();
@@ -166,4 +166,26 @@ public class TaskFlow {
 
         taskManager.updateTaskPriority(id, priority);
     }
+
+    private void completeTask() {
+        System.out.print(
+            "Identifiant de la tâche à terminer (0 pour annuler) : "
+        );
+        String input = scanner.nextLine().trim();
+
+        try {
+            int id = Integer.parseInt(input);
+
+            if (id == 0) {
+                return;
+            }
+
+            taskManager.completeTask(id);
+        } catch (NumberFormatException e) {
+            System.out.println(
+                "Erreur : veuillez saisir un identifiant numérique."
+            );
+        }
+    }
 }
+
