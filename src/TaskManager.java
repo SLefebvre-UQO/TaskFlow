@@ -1,5 +1,6 @@
 
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.nio.file.Files;
@@ -66,14 +67,15 @@ public class TaskManager {
 
     public void addTask(
         String title,
-        Task.Priority priority
+        Task.Priority priority,
+        LocalDate dueDate
     ) {
         if (title == null || title.trim().isEmpty()) {
             System.out.println("\nErreur : Le titre est obligatoire.");
             return;
         }
 
-        Task newTask = new Task(nextId, title, priority);
+        Task newTask = new Task(nextId, title, priority, dueDate);
         tasks.add(newTask);
 
         System.out.println(
@@ -86,8 +88,7 @@ public class TaskManager {
         return tasks;
     }
 
-    // Méthode utilitaire de recherche par ID (sécurisée US5)
-    public Task trouverTacheParId(int id) {
+    public Task findTaskById(int id) {
         if (tasks != null) {
             for (Task t : tasks) {
                 if (t.getId() == id) {
@@ -99,7 +100,7 @@ public class TaskManager {
     }
 
     public boolean completeTask(int id) {
-        Task task = trouverTacheParId(id);
+        Task task = findTaskById(id);
         if (task != null) {
             task.setStatus(Task.Status.TERMINEE);
             System.out.println(
@@ -117,23 +118,25 @@ public class TaskManager {
     public void displayTasks() {
         System.out.println("\nLISTE DES TÂCHES\n");
         System.out.printf(
-            "%-4s %-35s %-12s %-12s%n",
-            "ID", "Titre", "Priorité", "Statut"
+            "%-4s %-35s %-12s %-12s %-12s%n",
+            "ID", "Titre", "Priorité", "Échéance", "Statut"
         );
 
-        if (tasks == null || tasks.isEmpty()) {
+         if (tasks == null || tasks.isEmpty()) {
             System.out.println("Aucune tâche enregistrée.");
         } else {
             for (Task t : tasks) {
                 System.out.printf(
-                    "%-4d %-35s %-12s %-12s%n",
+                    "%-4d %-35s %-12s %-12s %-12s%n",
                     t.getId(),
                     t.getTitle(),
                     t.getPriority(),
+                    t.getDueDate() != null
+                        ? t.getDueDate().toString()
+                        : "Aucune",
                     t.getStatus()
                 );
             }
-        }
 
         System.out.println("\nNombre de tâches : " + tasks.size());
     }
