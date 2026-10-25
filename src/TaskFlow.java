@@ -1,4 +1,3 @@
-
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
@@ -81,15 +80,11 @@ public class TaskFlow {
         String titre = scanner.nextLine().trim();
 
         if (titre.isEmpty()) {
-            System.out.println(
-                "Erreur : Le titre est obligatoire. Ajout annulé."
-            );
+            System.out.println("Erreur : Le titre est obligatoire. Ajout annulé.");
             return;
         }
 
-        System.out.print(
-            "Priorité [1: Basse, 2: Normale, 3: Élevée] (Défaut = 2) : "
-        );
+        System.out.print("Priorité [1: Basse, 2: Normale, 3: Élevée] (Défaut = 2) : ");
         String prioritySelection = scanner.nextLine().trim();
 
         if (!prioritySelection.matches("^(|[1-3])$")) {
@@ -104,7 +99,6 @@ public class TaskFlow {
         } else if ("3".equals(prioritySelection)) {
             priority = Task.Priority.ELEVEE;
         }
-
         System.out.print(
             "Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : "
         );
@@ -126,9 +120,7 @@ public class TaskFlow {
     }
 
     private void completeTask() {
-        System.out.print(
-            "Identifiant de la tâche à terminer (0 pour annuler) : "
-        );
+        System.out.print("Identifiant de la tâche à terminer (0 pour annuler) : ");
         String input = scanner.nextLine().trim();
 
         try {
@@ -140,9 +132,7 @@ public class TaskFlow {
 
             taskManager.completeTask(id);
         } catch (NumberFormatException e) {
-            System.out.println(
-                "Erreur : veuillez saisir un identifiant numérique."
-            );
+            System.out.println("Erreur : veuillez saisir un identifiant numérique.");
         }
     }
 }

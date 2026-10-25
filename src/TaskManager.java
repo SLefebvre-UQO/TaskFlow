@@ -88,15 +88,25 @@ public class TaskManager {
         return tasks;
     }
 
-    public boolean completeTask(int id) {
-        for (Task task : tasks) {
-            if (task.getId() == id) {
-                task.setStatus(Task.Status.TERMINEE);
-                System.out.println(
-                    "Succès : La tâche " + id + " est terminée."
-                );
-                return true;
+    public Task findTaskById(int id) {
+        if (tasks != null) {
+            for (Task t : tasks) {
+                if (t.getId() == id) {
+                    return t;
+                }
             }
+        }
+        return null;
+    }
+
+    public boolean completeTask(int id) {
+        Task task = findTaskById(id);
+        if (task != null) {
+            task.setStatus(Task.Status.TERMINEE);
+            System.out.println(
+                "Succès : La tâche " + id + " est terminée."
+            );
+            return true;
         }
 
         System.out.println(
@@ -112,7 +122,7 @@ public class TaskManager {
             "ID", "Titre", "Priorité", "Échéance", "Statut"
         );
 
-        if (tasks == null || tasks.isEmpty()) {
+         if (tasks == null || tasks.isEmpty()) {
             System.out.println("Aucune tâche enregistrée.");
         } else {
             for (Task t : tasks) {
@@ -127,7 +137,6 @@ public class TaskManager {
                     t.getStatus()
                 );
             }
-        }
 
         System.out.println("\nNombre de tâches : " + tasks.size());
     }
