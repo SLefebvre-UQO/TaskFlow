@@ -1,6 +1,3 @@
-
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class TaskFlow {
@@ -81,15 +78,11 @@ public class TaskFlow {
         String titre = scanner.nextLine().trim();
 
         if (titre.isEmpty()) {
-            System.out.println(
-                "Erreur : Le titre est obligatoire. Ajout annulé."
-            );
+            System.out.println("Erreur : Le titre est obligatoire. Ajout annulé.");
             return;
         }
 
-        System.out.print(
-            "Priorité [1: Basse, 2: Normale, 3: Élevée] (Défaut = 2) : "
-        );
+        System.out.print("Priorité [1: Basse, 2: Normale, 3: Élevée] (Défaut = 2) : ");
         String prioritySelection = scanner.nextLine().trim();
 
         if (!prioritySelection.matches("^(|[1-3])$")) {
@@ -105,30 +98,11 @@ public class TaskFlow {
             priority = Task.Priority.ELEVEE;
         }
 
-        System.out.print(
-            "Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : "
-        );
-        String dueDateSelection = scanner.nextLine().trim();
-        LocalDate dueDate = null;
-
-        if (!dueDateSelection.isEmpty()) {
-            try {
-                dueDate = LocalDate.parse(dueDateSelection);
-            } catch (DateTimeParseException e) {
-                System.out.println(
-                    "Erreur : Format de date incorrect (AAAA-MM-JJ attendu). Ajout annulé."
-                );
-                return;
-            }
-        }
-
-        taskManager.addTask(titre, priority, dueDate);
+        taskManager.addTask(titre, priority);
     }
 
     private void completeTask() {
-        System.out.print(
-            "Identifiant de la tâche à terminer (0 pour annuler) : "
-        );
+        System.out.print("Identifiant de la tâche à terminer (0 pour annuler) : ");
         String input = scanner.nextLine().trim();
 
         try {
@@ -140,9 +114,7 @@ public class TaskFlow {
 
             taskManager.completeTask(id);
         } catch (NumberFormatException e) {
-            System.out.println(
-                "Erreur : veuillez saisir un identifiant numérique."
-            );
+            System.out.println("Erreur : veuillez saisir un identifiant numérique.");
         }
     }
 }
