@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class TaskFlow {
@@ -97,8 +99,24 @@ public class TaskFlow {
         } else if ("3".equals(prioritySelection)) {
             priority = Task.Priority.ELEVEE;
         }
+        System.out.print(
+            "Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : "
+        );
+        String dueDateSelection = scanner.nextLine().trim();
+        LocalDate dueDate = null;
 
-        taskManager.addTask(titre, priority);
+        if (!dueDateSelection.isEmpty()) {
+            try {
+                dueDate = LocalDate.parse(dueDateSelection);
+            } catch (DateTimeParseException e) {
+                System.out.println(
+                    "Erreur : Format de date incorrect (AAAA-MM-JJ attendu). Ajout annulé."
+                );
+                return;
+            }
+        }
+
+        taskManager.addTask(titre, priority, dueDate);
     }
 
     private void completeTask() {
