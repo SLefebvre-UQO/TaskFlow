@@ -42,7 +42,10 @@ public class TaskFlow {
                 case "2":
                     taskManager.displayTasks();
                     break;
-                case "3":
+                                case "3":
+                    updateTaskPriority();
+                    break;
+                case "4":
                     completeTask();
                     break;
                 case "6":
@@ -67,7 +70,8 @@ public class TaskFlow {
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
         System.out.println("2. Afficher les tâches");
-        System.out.println("3. Marquer une tâche comme terminée");
+        System.out.println("3. Modifier la priorité d'une tâche");
+        System.out.println("4. Marquer une tâche comme terminée");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
@@ -75,10 +79,8 @@ public class TaskFlow {
 
     private void addTask() {
         System.out.println("\n--- AJOUTER UNE TÂCHE ---");
-
         System.out.print("Titre de la tâche (obligatoire) : ");
         String titre = scanner.nextLine().trim();
-
         if (titre.isEmpty()) {
             System.out.println("Erreur : Le titre est obligatoire. Ajout annulé.");
             return;
@@ -119,6 +121,49 @@ public class TaskFlow {
         taskManager.addTask(titre, priority, dueDate);
     }
 
+    
+    private void updateTaskPriority() {
+        System.out.print("Identifiant de la tâche : ");
+        String input = scanner.nextLine().trim();
+
+        int id;
+
+        try {
+            id = Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            System.out.println(
+                "Erreur : veuillez saisir un identifiant numérique."
+            );
+            return;
+        }
+
+        System.out.println("Nouvelle priorité :");
+        System.out.println("1. Basse");
+        System.out.println("2. Normale");
+        System.out.println("3. Élevée");
+        System.out.print("Votre choix : ");
+
+        String prioritySelection = scanner.nextLine().trim();
+        Task.Priority priority;
+
+        switch (prioritySelection) {
+            case "1":
+                priority = Task.Priority.BASSE;
+                break;
+            case "2":
+                priority = Task.Priority.NORMALE;
+                break;
+            case "3":
+                priority = Task.Priority.ELEVEE;
+                break;
+            default:
+                System.out.println("Erreur : choix de priorité invalide.");
+                return;
+        }
+
+        taskManager.updateTaskPriority(id, priority);
+    }
+
     private void completeTask() {
         System.out.print("Identifiant de la tâche à terminer (0 pour annuler) : ");
         String input = scanner.nextLine().trim();
@@ -136,3 +181,4 @@ public class TaskFlow {
         }
     }
 }
+
