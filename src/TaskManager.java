@@ -87,6 +87,16 @@ public class TaskManager {
     public List<Task> getTasks() {
         return tasks;
     }
+            public Task findTaskById(int id) {
+        if (tasks != null) {
+            for (Task t : tasks) {
+                if (t.getId() == id) {
+                    return t;
+                }
+            }
+        }
+        return null;
+    }
 
     public boolean completeTask(int id) {
         for (Task task : tasks) {
