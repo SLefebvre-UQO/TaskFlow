@@ -43,8 +43,11 @@ public class TaskFlow {
                 case "2":
                     taskManager.displayTasks();
                     break;
-                case "3":
+                                case "3":
                     updateTaskPriority();
+                    break;
+                case "4":
+                    completeTask();
                     break;
                 case "6":
                     taskManager.saveTasks();
@@ -69,7 +72,7 @@ public class TaskFlow {
         System.out.println("1. Ajouter une tâche");
         System.out.println("2. Afficher les tâches");
         System.out.println("3. Modifier la priorité d'une tâche");
-        System.out.println("3. Marquer une tâche comme terminée");
+        System.out.println("4. Marquer une tâche comme terminée");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
