@@ -147,7 +147,7 @@ public class TaskManager {
                     t.getStatus()
                 );
             }
-
+         }
         System.out.println("\nNombre de tâches : " + tasks.size());
     }
 
