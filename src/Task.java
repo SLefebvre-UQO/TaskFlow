@@ -1,3 +1,7 @@
+package src;
+
+import java.time.LocalDate;
+
 public class Task {
 
   public enum Priority {
@@ -37,17 +41,25 @@ public class Task {
   private int id;
   private String title;
   private Priority priority;
+  private LocalDate dueDate; // US7 : Date d'échéance (peut être null)
   private Status status;
 
   /**
-   * Constructeur pour une nouvelle tâche (génère automatiquement le statut "À
-   * faire" et la priorité par défaut si besoin).
+   * Constructeur complet pour une nouvelle tâche avec date d'échéance.
    */
-  public Task(int id, String title, Priority priority) {
+  public Task(int id, String title, Priority priority, LocalDate dueDate) {
     this.id = id;
     setTitle(title);
     this.priority = (priority != null) ? priority : Priority.NORMALE;
+    this.dueDate = dueDate;
     this.status = Status.A_FAIRE;
+  }
+
+  /**
+   * Constructeur de rétrocompatibilité (sans date d'échéance).
+   */
+  public Task(int id, String title, Priority priority) {
+    this(id, title, priority, null);
   }
 
   // Getters et Setters
@@ -78,6 +90,14 @@ public class Task {
     }
   }
 
+  public LocalDate getDueDate() {
+    return dueDate;
+  }
+
+  public void setDueDate(LocalDate dueDate) {
+    this.dueDate = dueDate;
+  }
+
   public Status getStatus() {
     return status;
   }
@@ -88,10 +108,11 @@ public class Task {
     }
   }
 
-  // Affichage clair de la tâche
+  // Affichage clair de la tâche mis à jour pour inclure l'échéance
   @Override
   public String toString() {
-    return String.format("ID: %d\nTitre: %s\nPriorité: %s\nStatut: %s",
-        id, title, priority, status);
+    String dateStr = (dueDate != null) ? dueDate.toString() : "Aucune";
+    return String.format("ID: %d\nTitre: %s\nPriorité: %s\nÉchéance: %s\nStatut: %s",
+        id, title, priority, dateStr, status);
   }
 }

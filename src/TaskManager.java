@@ -1,4 +1,6 @@
 
+package src;
+
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -6,6 +8,8 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.charset.StandardCharsets;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import com.google.gson.*;
 
 public class TaskManager {
@@ -25,7 +29,15 @@ public class TaskManager {
                     Files.readAllBytes(Paths.get(JSON_FILE)),
                     StandardCharsets.UTF_8
                 );
-                Gson gson = new Gson();
+                
+                // Configuration de Gson avec adaptateur pour LocalDate (Gson 2.14.0+)
+                Gson gson = new GsonBuilder()
+                    .registerTypeAdapter(LocalDate.class, (JsonSerializer<LocalDate>) (src, typeOfSrc, context) -> 
+                        src == null ? null : new JsonPrimitive(src.toString()))
+                    .registerTypeAdapter(LocalDate.class, (JsonDeserializer<LocalDate>) (jsonElement, typeOfT, context) -> 
+                        jsonElement == null ? null : LocalDate.parse(jsonElement.getAsString()))
+                    .create();
+
                 Task[] taskArray = gson.fromJson(json, Task[].class);
                 List<Task> taskList = new ArrayList<>();
 
@@ -64,29 +76,31 @@ public class TaskManager {
         return new ArrayList<>();
     }
 
-    public void addTask(
-        String title,
-        Task.Priority priority
-    ) {
+    public void addTask(String title, Task.Priority priority, LocalDate dueDate) {
         if (title == null || title.trim().isEmpty()) {
             System.out.println("\nErreur : Le titre est obligatoire.");
             return;
         }
 
-        Task newTask = new Task(nextId, title, priority);
+        Task newTask = new Task(nextId, title, priority, dueDate);
         tasks.add(newTask);
 
         System.out.println(
             "\nSuccès : Tâche ajoutée avec l'identifiant " + nextId
+            + (dueDate != null ? " (Échéance : " + dueDate + ")" : "")
         );
         nextId++;
+    }
+
+    // Surcharge pour compatibilité
+    public void addTask(String title, Task.Priority priority) {
+        addTask(title, priority, null);
     }
 
     public List<Task> getTasks() {
         return tasks;
     }
 
-    // Méthode utilitaire de recherche par ID (sécurisée US5)
     public Task trouverTacheParId(int id) {
         if (tasks != null) {
             for (Task t : tasks) {
@@ -96,6 +110,22 @@ public class TaskManager {
             }
         }
         return null;
+    }
+
+    // US7 : Modifier ou ajouter une date d'échéance
+    public boolean updateTaskDueDate(int id, LocalDate dueDate) {
+        Task task = trouverTacheParId(id);
+        if (task != null) {
+            task.setDueDate(dueDate);
+            if (dueDate == null) {
+                System.out.println("Succès : L'échéance de la tâche " + id + " a été retirée.");
+            } else {
+                System.out.println("Succès : L'échéance de la tâche " + id + " a été mise à jour au " + dueDate + ".");
+            }
+            return true;
+        }
+        System.out.println("Erreur : Aucune tâche trouvée avec l'identifiant " + id + ".");
+        return false;
     }
 
     public boolean completeTask(int id) {
@@ -117,19 +147,21 @@ public class TaskManager {
     public void displayTasks() {
         System.out.println("\nLISTE DES TÂCHES\n");
         System.out.printf(
-            "%-4s %-35s %-12s %-12s%n",
-            "ID", "Titre", "Priorité", "Statut"
+            "%-4s %-35s %-12s %-12s %-12s%n",
+            "ID", "Titre", "Priorité", "Échéance", "Statut"
         );
 
         if (tasks == null || tasks.isEmpty()) {
             System.out.println("Aucune tâche enregistrée.");
         } else {
             for (Task t : tasks) {
+                String dueDateStr = (t.getDueDate() != null) ? t.getDueDate().toString() : "Aucune";
                 System.out.printf(
-                    "%-4d %-35s %-12s %-12s%n",
+                    "%-4d %-35s %-12s %-12s %-12s%n",
                     t.getId(),
                     t.getTitle(),
                     t.getPriority(),
+                    dueDateStr,
                     t.getStatus()
                 );
             }
@@ -144,6 +176,10 @@ public class TaskManager {
         Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .serializeNulls()
+            .registerTypeAdapter(LocalDate.class, (JsonSerializer<LocalDate>) (src, typeOfSrc, context) -> 
+                src == null ? null : new JsonPrimitive(src.toString()))
+            .registerTypeAdapter(LocalDate.class, (JsonDeserializer<LocalDate>) (jsonElement, typeOfT, context) -> 
+                jsonElement == null ? null : LocalDate.parse(jsonElement.getAsString()))
             .create();
 
         String json = gson.toJson(tasks);
