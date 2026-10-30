@@ -4,11 +4,9 @@
 
 - **Objectif du produit :** Livrer une première version fonctionnelle de l'application en ligne de commande TaskFlow en Java, permettant la gestion, le suivi, la persistance (sauvegarde/rechargement) des tâches et la validation rigoureuse des données.
 - **Membres de l'équipe et rôles :**
-  - **[Sébastien Lefebvre]** – Coordination générale et suivi du dépôt GitHub.
-  - **[Ramatoulaye Bah]** – Gestion du Backlog et des Issues.
-  - **[Aissatou Billy Diallo]** – Développement et architecture technique.
-  - **[MEMBRE4]** – Assurance qualité, tests et revues de code.
-  - **[MEMBRE5]** – Documentation, vérifications et gestion des livrables.
+  - **Sébastien Lefebvre** – Développement, documentation, coordination générale et suivi GitHub.
+  - **Ramatoulaye Bah** – Développement, gestion du backlog et des issues.
+  - **Aissatou Billy Diallo** – Développement, assurance qualité et revues de code.
 - **Règles de fonctionnement :**
   - **Communication :** Échanges quotidiens via un canal d'équipe dédié pour synchroniser l'avancement.
   - **Prise de décision :** Consensus d'équipe lors des choix de conception et de priorisation.
@@ -19,22 +17,22 @@
 
 ## 2. Backlog de produit (12 récits utilisateurs)
 
-Le backlog complet est disponible et suivi sur GitHub Projects via notre tableau partagé. Il contient les 12 récits utilisateurs obligatoires suivants :
+Le backlog complet est suivi sur GitHub Projects. Les tests manuels des 12 récits ont été effectués et ceux-ci sont terminés selon le suivi de l'équipe. Le tableau présente leurs statuts; veillez à les synchroniser avec GitHub Projects.
 
-| Identifiant | Titre                                             | Priorité | Estimation | État       |
-| :---------- | :------------------------------------------------ | :------- | :--------- | :--------- |
-| **US-01**   | Ajout d'une nouvelle tâche valide                 | Élevée   | 3 points   | En attente |
-| **US-02**   | Refus d'un titre vide ou invalide                 | Élevée   | 2 points   | En attente |
-| **US-03**   | Affichage de la liste des tâches                  | Élevée   | 2 points   | En attente |
-| **US-04**   | Marquage d'une tâche comme terminée               | Élevée   | 2 points   | En attente |
-| **US-05**   | Gestion d'un identifiant inconnu                  | Élevée   | 1 point    | En attente |
-| **US-06**   | Modification de la priorité d'une tâche           | Moyenne  | 2 points   | En attente |
-| **US-07**   | Gestion (ajout/modif/retrait) de l'échéance       | Moyenne  | 3 points   | En attente |
-| **US-08**   | Sauvegarde explicite des données en fichier       | Élevée   | 3 points   | En attente |
-| **US-09**   | Rechargement automatique des données au démarrage | Élevée   | 3 points   | En attente |
-| **US-10**   | Démarrage avec une liste vide si fichier absent   | Moyenne  | 1 point    | En attente |
-| **US-11**   | Interruption du démarrage si fichier corrompu     | Basse    | 2 points   | En attente |
-| **US-12**   | Sortie propre de l'application                    | Basse    | 1 point    | En attente |
+| Identifiant | Titre                                             | Priorité | Estimation | État    |
+| :---------- | :------------------------------------------------ | :------- | :--------- | :------ |
+| **US-01**   | Ajout d'une nouvelle tâche valide                 | Élevée   | 3 points   | Terminé |
+| **US-02**   | Refus d'un titre vide ou invalide                 | Élevée   | 2 points   | Terminé |
+| **US-03**   | Affichage de la liste des tâches                  | Élevée   | 2 points   | Terminé |
+| **US-04**   | Marquage d'une tâche comme terminée               | Élevée   | 2 points   | Terminé |
+| **US-05**   | Gestion d'un identifiant inconnu                  | Élevée   | 1 point    | Terminé |
+| **US-06**   | Modification de la priorité d'une tâche           | Moyenne  | 2 points   | Terminé |
+| **US-07**   | Gestion (ajout/modif/retrait) de l'échéance       | Moyenne  | 3 points   | Terminé |
+| **US-08**   | Sauvegarde explicite des données en fichier       | Élevée   | 3 points   | Terminé |
+| **US-09**   | Rechargement automatique des données au démarrage | Élevée   | 3 points   | Terminé |
+| **US-10**   | Démarrage avec une liste vide si fichier absent   | Moyenne  | 1 point    | Terminé |
+| **US-11**   | Interruption du démarrage si fichier corrompu     | Basse    | 2 points   | Terminé |
+| **US-12**   | Sortie propre de l'application                    | Basse    | 1 point    | Terminé |
 
 ---
 
@@ -58,7 +56,7 @@ Un élément est considéré comme « Terminé » sur le tableau de suivi unique
 - **Récits sélectionnés :** US-01, US-02, US-03, US-08, US-09, US-10.
 - **Principales tâches de réalisation :** Création des classes du modèle (Tache, gestionnaire de persistance), implémentation de la lecture/écriture fichier et validation des entrées.
 - **Version obtenue :** Version 0.1 - Application fonctionnelle pour ajouter, lister et persister les données.
-- **Vérifications et ajustements :** Validation des cas de listes vides et de la persistance des identifiants uniques.
+- **Vérifications et ajustements :** Les tests des listes vides, de la persistance et des identifiants uniques ont été exécutés avec succès.
 
 ### Itération 2 : Fonctionnalités avancées et robustesse
 
@@ -66,7 +64,7 @@ Un élément est considéré comme « Terminé » sur le tableau de suivi unique
 - **Récits sélectionnés :** US-04, US-05, US-06, US-07, US-11, US-12.
 - **Principales tâches de réalisation :** Ajout des options de mise à jour des tâches, validation stricte des formats de dates (AAAA-MM-JJ) et protection contre les fichiers corrompus.
 - **Version obtenue :** Version 0.2 - Version finale du mini-projet #1.
-- **Vérifications et ajustements :** Passage de l'ensemble des scénarios de test et résolution des éventuels conflits de fusion.
+- **Vérifications et ajustements :** Les tests des erreurs de saisie et des fichiers corrompus ont été exécutés avec succès.
 
 ---
 
@@ -79,10 +77,6 @@ Un élément est considéré comme « Terminé » sur le tableau de suivi unique
 
 ## 6. Contribution de chaque membre
 
-- **[Sébatien Lefebvre]** : Auteur principal des récits **US-01** et **US-08** (Issues `#1`, `#8` / PRs associées).
-- **[Ramatoulaye Bah]** : Auteur principal des récits **US-02** et **US-03** (Issues `#2`, `#3` / PRs associées).
-- **[Aissatou Billy Diallo]** : Auteur principal des récits **US-04** et **US-06** (Issues `#4`, `#6` / PRs associées).
-- **[MEMBRE4]** : Auteur principal des récits **US-05** et **US-07** (Issues `#5`, `#7` / PRs associées).
-- **[MEMBRE5]** : Auteur principal des récits **US-09** et **US-10** (Issues `#9`, `#10` / PRs associées).
-
-  (Note : L'ensemble des membres ont participé de manière transversale aux récits restants **US-11** et **US-12**, aux revues croisées de code et aux vérifications manuelles).
+- **Sébastien Lefebvre** : Auteur principal des récits **US-01**, **US-08**, **US-09**, **US-10**, **US-11** et **US-12**.
+- **Ramatoulaye Bah** : Auteur principal des récits **US-02**, **US-03**, **US-05** et **US-07**.
+- **Aissatou Billy Diallo** : Auteur principal des récits **US-04** et **US-06**.
