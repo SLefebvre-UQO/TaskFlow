@@ -145,7 +145,6 @@ public class TaskManager {
             System.out.println("Aucune tâche enregistrée.");
         } else {
             for (Task t : tasks) {
-                String dueDateStr = (t.getDueDate() != null) ? t.getDueDate().toString() : "Aucune";
                 System.out.printf(
                         "%-4d %-35s %-12s %-12s %-12s%n",
                         t.getId(),
