@@ -1,6 +1,3 @@
-
-package src;
-
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -9,8 +6,6 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.charset.StandardCharsets;
 import java.io.IOException;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import com.google.gson.*;
 
 public class TaskManager {
@@ -111,34 +106,6 @@ public class TaskManager {
         return null;
     }
 
-    public Task findTaskById(int id) {
-        if (tasks != null) {
-            for (Task t : tasks) {
-                if (t.getId() == id) {
-                    return t;
-                }
-            }
-        }
-        return null;
-    }
-
-    // US7 : Modifier ou ajouter une date d'échéance
-    public boolean updateTaskDueDate(int id, LocalDate dueDate) {
-        Task task = trouverTacheParId(id);
-        if (task != null) {
-            task.setDueDate(dueDate);
-            if (dueDate == null) {
-                System.out.println("Succès : L'échéance de la tâche " + id + " a été retirée.");
-            } else {
-                System.out.println("Succès : L'échéance de la tâche " + id + " a été mise à jour au " + dueDate + ".");
-            }
-            return true;
-        }
-        System.out.println("Erreur : Aucune tâche trouvée avec l'identifiant " + id + ".");
-        return false;
-    }
-
-    // US7 : Modifier ou ajouter une date d'échéance
     public boolean updateTaskDueDate(int id, LocalDate dueDate) {
         Task task = findTaskById(id);
         if (task != null) {

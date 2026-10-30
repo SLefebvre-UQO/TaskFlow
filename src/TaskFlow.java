@@ -43,12 +43,12 @@ public class TaskFlow {
                     taskManager.displayTasks();
                     break;
                 case "3":
-                    updateTaskPriority();
-                    break;
-                case "4":
                     completeTask();
                     break;
                 case "4":
+                    updateTaskPriority();
+                    break;
+                case "5":
                     updateTaskDueDate();
                     break;
                 case "6":
@@ -69,12 +69,13 @@ public class TaskFlow {
 
     private void displayMenu() {
         System.out.println("=================================");
-        System.out.println("   TASKFLOW - Gestion des tâches");
+        System.out.println("  TASKFLOW - Gestion des tâches  ");
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
         System.out.println("2. Afficher les tâches");
         System.out.println("3. Marquer une tâche comme terminée");
-        System.out.println("4. Gérer / Modifier l'échéance d'une tâche");
+        System.out.println("4. Modifier la priorité d'une tâche");
+        System.out.println("5. Gérer / Modifier l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
@@ -192,7 +193,7 @@ public class TaskFlow {
                 return;
             }
 
-            Task task = taskManager.trouverTacheParId(id);
+            Task task = taskManager.findTaskById(id);
             if (task == null) {
                 System.out.println("Erreur : Aucune tâche trouvée avec l'identifiant " + id + ".");
                 return;
