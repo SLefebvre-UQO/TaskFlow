@@ -43,8 +43,7 @@ public class Task {
   private Status status;
 
   /**
-   * Constructeur pour une nouvelle tâche (génère automatiquement le statut "À
-   * faire" et la priorité par défaut si besoin).
+   * Constructeur complet pour une nouvelle tâche avec date d'échéance.
    */
   public Task(int id, String title, Priority priority, LocalDate dueDate) {
     this.id = id;
@@ -52,6 +51,13 @@ public class Task {
     this.priority = (priority != null) ? priority : Priority.NORMALE;
     this.dueDate = dueDate;
     this.status = Status.A_FAIRE;
+  }
+
+  /**
+   * Constructeur de rétrocompatibilité (sans date d'échéance).
+   */
+  public Task(int id, String title, Priority priority) {
+    this(id, title, priority, null);
   }
 
   // Getters et Setters
@@ -100,7 +106,7 @@ public class Task {
     }
   }
 
-  // Affichage clair de la tâche
+  // Affichage clair de la tâche mis à jour pour inclure l'échéance
   @Override
   public String toString() {
     String dueDateStr = (dueDate != null) ? dueDate.toString() : "Aucune";

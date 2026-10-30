@@ -42,11 +42,14 @@ public class TaskFlow {
                 case "2":
                     taskManager.displayTasks();
                     break;
-                                case "3":
-                    updateTaskPriority();
+                case "3":
+                    completeTask();
                     break;
                 case "4":
-                    completeTask();
+                    updateTaskPriority();
+                    break;
+                case "5":
+                    updateTaskDueDate();
                     break;
                 case "6":
                     taskManager.saveTasks();
@@ -66,12 +69,13 @@ public class TaskFlow {
 
     private void displayMenu() {
         System.out.println("=================================");
-        System.out.println("   TASKFLOW - Gestion des tâches");
+        System.out.println("  TASKFLOW - Gestion des tâches  ");
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
         System.out.println("2. Afficher les tâches");
-        System.out.println("3. Modifier la priorité d'une tâche");
-        System.out.println("4. Marquer une tâche comme terminée");
+        System.out.println("3. Marquer une tâche comme terminée");
+        System.out.println("4. Modifier la priorité d'une tâche");
+        System.out.println("5. Gérer / Modifier l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
@@ -95,15 +99,13 @@ public class TaskFlow {
         }
 
         Task.Priority priority = Task.Priority.NORMALE;
-
         if ("1".equals(prioritySelection)) {
             priority = Task.Priority.BASSE;
         } else if ("3".equals(prioritySelection)) {
             priority = Task.Priority.ELEVEE;
         }
         System.out.print(
-            "Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : "
-        );
+                "Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : ");
         String dueDateSelection = scanner.nextLine().trim();
         LocalDate dueDate = null;
 
@@ -112,8 +114,7 @@ public class TaskFlow {
                 dueDate = LocalDate.parse(dueDateSelection);
             } catch (DateTimeParseException e) {
                 System.out.println(
-                    "Erreur : Format de date incorrect (AAAA-MM-JJ attendu). Ajout annulé."
-                );
+                        "Erreur : Format de date incorrect (AAAA-MM-JJ attendu). Ajout annulé.");
                 return;
             }
         }
@@ -121,7 +122,6 @@ public class TaskFlow {
         taskManager.addTask(titre, priority, dueDate);
     }
 
-    
     private void updateTaskPriority() {
         System.out.print("Identifiant de la tâche : ");
         String input = scanner.nextLine().trim();
@@ -132,8 +132,7 @@ public class TaskFlow {
             id = Integer.parseInt(input);
         } catch (NumberFormatException e) {
             System.out.println(
-                "Erreur : veuillez saisir un identifiant numérique."
-            );
+                    "Erreur : veuillez saisir un identifiant numérique.");
             return;
         }
 
@@ -180,5 +179,46 @@ public class TaskFlow {
             System.out.println("Erreur : veuillez saisir un identifiant numérique.");
         }
     }
-}
 
+    // US7 : Méthode du menu pour modifier ou retirer l'échéance d'une tâche
+    // existante
+    private void updateTaskDueDate() {
+        System.out.println("\n--- GESTION DES ÉCHÉANCES ---");
+        System.out.print("Identifiant de la tâche (0 pour annuler) : ");
+        String inputId = scanner.nextLine().trim();
+
+        try {
+            int id = Integer.parseInt(inputId);
+            if (id == 0) {
+                return;
+            }
+
+            Task task = taskManager.findTaskById(id);
+            if (task == null) {
+                System.out.println("Erreur : Aucune tâche trouvée avec l'identifiant " + id + ".");
+                return;
+            }
+
+            System.out.println("Tâche sélectionnée : " + task.getTitle() + " (Échéance actuelle : "
+                    + (task.getDueDate() != null ? task.getDueDate() : "Aucune") + ")");
+            System.out.print("Nouvelle date d'échéance (AAAA-MM-JJ) ou tapez 'retirer' pour supprimer l'échéance : ");
+            String dateInput = scanner.nextLine().trim();
+
+            if (dateInput.equalsIgnoreCase("retirer")) {
+                taskManager.updateTaskDueDate(id, null);
+            } else if (!dateInput.isEmpty()) {
+                try {
+                    LocalDate newDueDate = LocalDate.parse(dateInput);
+                    taskManager.updateTaskDueDate(id, newDueDate);
+                } catch (DateTimeParseException e) {
+                    System.out.println("Erreur : Format de date invalide. Utilisez le format AAAA-MM-JJ.");
+                }
+            } else {
+                System.out.println("Aucune modification effectuée.");
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : veuillez saisir un identifiant numérique valide.");
+        }
+    }
+}
