@@ -1,5 +1,3 @@
-package src;
-
 import java.time.LocalDate;
 
 public class Task {
@@ -41,7 +39,7 @@ public class Task {
   private int id;
   private String title;
   private Priority priority;
-  private LocalDate dueDate; // US7 : Date d'échéance (peut être null)
+  private LocalDate dueDate; // Peut être null si aucune échéance n'est précisée
   private Status status;
 
   /**
@@ -95,7 +93,7 @@ public class Task {
   }
 
   public void setDueDate(LocalDate dueDate) {
-    this.dueDate = dueDate;
+    this.dueDate = dueDate; // Peut être null (pas d'échéance)
   }
 
   public Status getStatus() {
@@ -111,8 +109,8 @@ public class Task {
   // Affichage clair de la tâche mis à jour pour inclure l'échéance
   @Override
   public String toString() {
-    String dateStr = (dueDate != null) ? dueDate.toString() : "Aucune";
+    String dueDateStr = (dueDate != null) ? dueDate.toString() : "Aucune";
     return String.format("ID: %d\nTitre: %s\nPriorité: %s\nÉchéance: %s\nStatut: %s",
-        id, title, priority, dateStr, status);
+        id, title, priority, dueDateStr, status);
   }
 }

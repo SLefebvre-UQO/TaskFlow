@@ -1,5 +1,3 @@
-package src;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
@@ -45,6 +43,9 @@ public class TaskFlow {
                     taskManager.displayTasks();
                     break;
                 case "3":
+                    updateTaskPriority();
+                    break;
+                case "4":
                     completeTask();
                     break;
                 case "4":
@@ -81,10 +82,8 @@ public class TaskFlow {
 
     private void addTask() {
         System.out.println("\n--- AJOUTER UNE TÂCHE ---");
-
         System.out.print("Titre de la tâche (obligatoire) : ");
         String titre = scanner.nextLine().trim();
-
         if (titre.isEmpty()) {
             System.out.println("Erreur : Le titre est obligatoire. Ajout annulé.");
             return;
@@ -104,21 +103,63 @@ public class TaskFlow {
         } else if ("3".equals(prioritySelection)) {
             priority = Task.Priority.ELEVEE;
         }
-
-        // US7 : Saisie de la date d'échéance avec validation et gestion des erreurs de format
+        System.out.print(
+                "Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : ");
+        String dueDateSelection = scanner.nextLine().trim();
         LocalDate dueDate = null;
-        System.out.print("Date d'échéance (format AAAA-MM-JJ, ou laissez vide) : ");
-        String dateInput = scanner.nextLine().trim();
 
-        if (!dateInput.isEmpty()) {
+        if (!dueDateSelection.isEmpty()) {
             try {
-                dueDate = LocalDate.parse(dateInput);
+                dueDate = LocalDate.parse(dueDateSelection);
             } catch (DateTimeParseException e) {
-                System.out.println("Erreur : Format de date invalide (utilisez AAAA-MM-JJ). Aucune échéance n'a été assignée.");
+                System.out.println(
+                        "Erreur : Format de date incorrect (AAAA-MM-JJ attendu). Ajout annulé.");
+                return;
             }
         }
 
         taskManager.addTask(titre, priority, dueDate);
+    }
+
+    private void updateTaskPriority() {
+        System.out.print("Identifiant de la tâche : ");
+        String input = scanner.nextLine().trim();
+
+        int id;
+
+        try {
+            id = Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            System.out.println(
+                    "Erreur : veuillez saisir un identifiant numérique.");
+            return;
+        }
+
+        System.out.println("Nouvelle priorité :");
+        System.out.println("1. Basse");
+        System.out.println("2. Normale");
+        System.out.println("3. Élevée");
+        System.out.print("Votre choix : ");
+
+        String prioritySelection = scanner.nextLine().trim();
+        Task.Priority priority;
+
+        switch (prioritySelection) {
+            case "1":
+                priority = Task.Priority.BASSE;
+                break;
+            case "2":
+                priority = Task.Priority.NORMALE;
+                break;
+            case "3":
+                priority = Task.Priority.ELEVEE;
+                break;
+            default:
+                System.out.println("Erreur : choix de priorité invalide.");
+                return;
+        }
+
+        taskManager.updateTaskPriority(id, priority);
     }
 
     private void completeTask() {
@@ -138,7 +179,8 @@ public class TaskFlow {
         }
     }
 
-    // US7 : Méthode du menu pour modifier ou retirer l'échéance d'une tâche existante
+    // US7 : Méthode du menu pour modifier ou retirer l'échéance d'une tâche
+    // existante
     private void updateTaskDueDate() {
         System.out.println("\n--- GESTION DES ÉCHÉANCES ---");
         System.out.print("Identifiant de la tâche (0 pour annuler) : ");
@@ -156,7 +198,8 @@ public class TaskFlow {
                 return;
             }
 
-            System.out.println("Tâche sélectionnée : " + task.getTitle() + " (Échéance actuelle : " + (task.getDueDate() != null ? task.getDueDate() : "Aucune") + ")");
+            System.out.println("Tâche sélectionnée : " + task.getTitle() + " (Échéance actuelle : "
+                    + (task.getDueDate() != null ? task.getDueDate() : "Aucune") + ")");
             System.out.print("Nouvelle date d'échéance (AAAA-MM-JJ) ou tapez 'retirer' pour supprimer l'échéance : ");
             String dateInput = scanner.nextLine().trim();
 
