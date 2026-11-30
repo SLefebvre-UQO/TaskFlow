@@ -3,14 +3,29 @@ import java.time.LocalDate;
 public class Task {
 
   public enum Priority {
-    BASSE("Basse"),
-    NORMALE("Normale"),
-    ELEVEE("Élevée");
+    BASSE("1", "Basse"),
+    NORMALE("2", "Normale"),
+    ELEVEE("3", "Élevée");
 
+    private final String selectionCode;
     private final String label;
 
-    Priority(String label) {
+    Priority(String selectionCode, String label) {
+      this.selectionCode = selectionCode;
       this.label = label;
+    }
+
+    public static Priority fromSelectionCode(String code) {
+      for (Priority priority : values()) {
+        if (priority.selectionCode.equals(code)) {
+          return priority;
+        }
+      }
+      return null;
+    }
+
+    public String getSelectionCode() {
+      return selectionCode;
     }
 
     @Override
