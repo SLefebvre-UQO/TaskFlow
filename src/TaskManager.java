@@ -229,14 +229,14 @@ public class TaskManager {
             return false;
         }
 
-        for (Task task : tasks) {
-            if (task.getId() == id) {
-                task.setPriority(priority);
-                System.out.println(
-                        "Succès : la priorité de la tâche " + id
-                                + " a été modifiée en " + priority + ".");
-                return true;
-            }
+        Task task = findTaskById(id);
+
+        if (task != null) {
+            task.setPriority(priority);
+            System.out.println(
+                    "Succès : la priorité de la tâche " + id
+                            + " a été modifiée en " + priority + ".");
+            return true;
         }
 
         System.out.println(
