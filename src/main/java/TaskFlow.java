@@ -40,7 +40,7 @@ public class TaskFlow {
                     addTask();
                     break;
                 case "2":
-                    taskManager.displayTasks();
+                    displayTasks();
                     break;
                 case "3":
                     completeTask();
@@ -52,7 +52,7 @@ public class TaskFlow {
                     updateTaskDueDate();
                     break;
                 case "6":
-                    taskManager.saveTasks();
+                    saveTasksToFile();
                     break;
                 case "0":
                     running = false;
@@ -79,6 +79,17 @@ public class TaskFlow {
         System.out.println("6. Sauvegarder les données");
         System.out.println("0. Quitter");
         System.out.println("=================================");
+    }
+
+    private void saveTasksToFile() {
+        System.out.println("\nSAUVEGARDE DES DONNÉES");
+        int count = taskManager.getTasks().size();
+        try {
+            taskManager.saveTasks();
+            System.out.println("\nSauvegarde réussie : " + count + " tâche" + (count != 1 ? "s" : "") + " enregistrée" + (count != 1 ? "s" : "") + ".");
+        } catch (java.io.IOException e) {
+            System.out.println("\nErreur lors de la sauvegarde : " + e.getMessage());
+        }
     }
 
     private void addTask() {
@@ -181,6 +192,21 @@ public class TaskFlow {
             System.out.println(
                     "Erreur : veuillez saisir un identifiant numérique.");
         }
+    }
+
+    private void displayTasks() {
+        java.util.List<Task> tasks = taskManager.getTasks();
+        System.out.println("\nLISTE DES TÂCHES\n");
+        System.out.printf("%-4s %-35s %-12s %-12s %-12s%n", "ID", "Titre", "Priorité", "Échéance", "Statut");
+        if (tasks == null || tasks.isEmpty()) {
+            System.out.println("Aucune tâche enregistrée.");
+        } else {
+            for (Task t : tasks) {
+                System.out.printf("%-4d %-35s %-12s %-12s %-12s%n", t.getId(), t.getTitle(), t.getPriority(), t.getDueDate() != null ? t.getDueDate().toString() : "Aucune", t.getStatus());
+            }
+        }
+        int total = tasks != null ? tasks.size() : 0;
+        System.out.println("\nNombre de tâches : " + total);
     }
 
     private void applyDueDateUpdate(int taskId, String dateInput) {
