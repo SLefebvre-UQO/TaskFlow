@@ -204,21 +204,20 @@ public class TaskFlow {
             System.out.print("Nouvelle date d'échéance (AAAA-MM-JJ) ou tapez 'retirer' pour supprimer l'échéance : ");
             String dateInput = scanner.nextLine().trim();
 
-            if (dateInput.equalsIgnoreCase("retirer")) {
-                taskManager.updateTaskDueDate(id, null);
-            } else if (!dateInput.isEmpty()) {
-                try {
-                    LocalDate newDueDate = LocalDate.parse(dateInput);
-                    taskManager.updateTaskDueDate(id, newDueDate);
-                } catch (DateTimeParseException e) {
-                    System.out.println("Erreur : Format de date invalide. Utilisez le format AAAA-MM-JJ.");
-                }
-            } else {
-                System.out.println("Aucune modification effectuée.");
+           applyDueDateUpdate(id, dateInput);
+           private void applyDueDateUpdate(int taskId, String dateInput) {
+        if (dateInput.equalsIgnoreCase("retirer")) {
+            taskManager.updateTaskDueDate(taskId, null);
+        } else if (!dateInput.isEmpty()) {
+            try {
+                LocalDate newDueDate = LocalDate.parse(dateInput);
+                taskManager.updateTaskDueDate(taskId, newDueDate);
+            } catch (DateTimeParseException e) {
+                System.out.println("Erreur : Format de date invalide. Utilisez le format AAAA-MM-JJ.");
             }
-
-        } catch (NumberFormatException e) {
-            System.out.println("Erreur : veuillez saisir un identifiant numérique valide.");
+        } else {
+            System.out.println("Aucune modification effectuée.");
         }
+    }
     }
 }
