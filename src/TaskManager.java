@@ -17,6 +17,25 @@ public class TaskManager {
         this.tasks = generateTaskList();
     }
 
+
+public TaskManager() {
+    this.tasks = generateTaskList();
+}
+
+private Gson createGson() {
+    return new GsonBuilder()
+            .setPrettyPrinting()
+            .serializeNulls()
+            .registerTypeAdapter(LocalDate.class,
+                    (JsonSerializer<LocalDate>) (src, typeOfSrc, context) ->
+                            src == null ? null : new JsonPrimitive(src.toString()))
+            .registerTypeAdapter(LocalDate.class,
+                    (JsonDeserializer<LocalDate>) (jsonElement, typeOfT, context) ->
+                            jsonElement == null ? null : LocalDate.parse(jsonElement.getAsString()))
+            .create();
+}
+
+
     private List<Task> generateTaskList() {
         if (fileExists(JSON_FILE)) {
             try {
@@ -26,13 +45,7 @@ public class TaskManager {
                         StandardCharsets.UTF_8);
 
                 // Configuration de Gson avec adaptateur pour LocalDate (Gson 2.14.0+)
-                Gson gson = new GsonBuilder()
-                        .registerTypeAdapter(LocalDate.class,
-                                (JsonSerializer<LocalDate>) (src, typeOfSrc, context) -> src == null ? null
-                                        : new JsonPrimitive(src.toString()))
-                        .registerTypeAdapter(LocalDate.class, (JsonDeserializer<LocalDate>) (jsonElement, typeOfT,
-                                context) -> jsonElement == null ? null : LocalDate.parse(jsonElement.getAsString()))
-                        .create();
+               Gson gson = createGson();
 
                 Task[] taskArray = gson.fromJson(json, Task[].class);
                 List<Task> taskList = new ArrayList<>();
@@ -162,16 +175,7 @@ public class TaskManager {
     public void saveTasks() {
         System.out.println("\nSAUVEGARDE DES DONNÉES");
 
-        Gson gson = new GsonBuilder()
-                .setPrettyPrinting()
-                .serializeNulls()
-                .registerTypeAdapter(LocalDate.class,
-                        (JsonSerializer<LocalDate>) (src, typeOfSrc, context) -> src == null ? null
-                                : new JsonPrimitive(src.toString()))
-                .registerTypeAdapter(LocalDate.class,
-                        (JsonDeserializer<LocalDate>) (jsonElement, typeOfT, context) -> jsonElement == null ? null
-                                : LocalDate.parse(jsonElement.getAsString()))
-                .create();
+        Gson gson = createGson();
 
         String json = gson.toJson(tasks);
         saveToFile(json, JSON_FILE);
