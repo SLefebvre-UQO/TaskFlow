@@ -85,25 +85,34 @@ public class TaskFlow {
         System.out.println("\n--- AJOUTER UNE TÂCHE ---");
         System.out.print("Titre de la tâche (obligatoire) : ");
         String titre = scanner.nextLine().trim();
+
         if (titre.isEmpty()) {
             System.out.println("Erreur : Le titre est obligatoire. Ajout annulé.");
             return;
         }
 
-        System.out.print("Priorité [1: Basse, 2: Normale, 3: Élevée] (Défaut = 2) : ");
+        System.out.print(
+                "Priorité ["
+                        + Task.Priority.BASSE.getSelectionCode() + ": Basse, "
+                        + Task.Priority.NORMALE.getSelectionCode() + ": Normale, "
+                        + Task.Priority.ELEVEE.getSelectionCode()
+                        + ": Élevée] (Défaut = "
+                        + Task.Priority.NORMALE.getSelectionCode() + ") : ");
+
         String prioritySelection = scanner.nextLine().trim();
+        Task.Priority priority;
 
-        if (!prioritySelection.matches("^(|[1-3])$")) {
-            System.out.println("Erreur : Priorité invalide. Ajout annulé.");
-            return;
+        if (prioritySelection.isEmpty()) {
+            priority = Task.Priority.NORMALE;
+        } else {
+            priority = Task.Priority.fromSelectionCode(prioritySelection);
+
+            if (priority == null) {
+                System.out.println("Erreur : Priorité invalide. Ajout annulé.");
+                return;
+            }
         }
 
-        Task.Priority priority = Task.Priority.NORMALE;
-        if ("1".equals(prioritySelection)) {
-            priority = Task.Priority.BASSE;
-        } else if ("3".equals(prioritySelection)) {
-            priority = Task.Priority.ELEVEE;
-        }
         System.out.print(
                 "Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : ");
         String dueDateSelection = scanner.nextLine().trim();
@@ -137,27 +146,20 @@ public class TaskFlow {
         }
 
         System.out.println("Nouvelle priorité :");
-        System.out.println("1. Basse");
-        System.out.println("2. Normale");
-        System.out.println("3. Élevée");
+        System.out.println(
+                Task.Priority.BASSE.getSelectionCode() + ". Basse");
+        System.out.println(
+                Task.Priority.NORMALE.getSelectionCode() + ". Normale");
+        System.out.println(
+                Task.Priority.ELEVEE.getSelectionCode() + ". Élevée");
         System.out.print("Votre choix : ");
 
         String prioritySelection = scanner.nextLine().trim();
-        Task.Priority priority;
+        Task.Priority priority = Task.Priority.fromSelectionCode(prioritySelection);
 
-        switch (prioritySelection) {
-            case "1":
-                priority = Task.Priority.BASSE;
-                break;
-            case "2":
-                priority = Task.Priority.NORMALE;
-                break;
-            case "3":
-                priority = Task.Priority.ELEVEE;
-                break;
-            default:
-                System.out.println("Erreur : choix de priorité invalide.");
-                return;
+        if (priority == null) {
+            System.out.println("Erreur : choix de priorité invalide.");
+            return;
         }
 
         taskManager.updateTaskPriority(id, priority);
@@ -176,7 +178,8 @@ public class TaskFlow {
 
             taskManager.completeTask(id);
         } catch (NumberFormatException e) {
-            System.out.println("Erreur : veuillez saisir un identifiant numérique.");
+            System.out.println(
+                    "Erreur : veuillez saisir un identifiant numérique.");
         }
     }
 
@@ -188,7 +191,8 @@ public class TaskFlow {
                 LocalDate newDueDate = LocalDate.parse(dateInput);
                 taskManager.updateTaskDueDate(taskId, newDueDate);
             } catch (DateTimeParseException e) {
-                System.out.println("Erreur : Format de date invalide. Utilisez le format AAAA-MM-JJ.");
+                System.out.println(
+                        "Erreur : Format de date invalide. Utilisez le format AAAA-MM-JJ.");
             }
         } else {
             System.out.println("Aucune modification effectuée.");
@@ -202,25 +206,37 @@ public class TaskFlow {
 
         try {
             int id = Integer.parseInt(inputId);
+
             if (id == 0) {
                 return;
             }
 
             Task task = taskManager.findTaskById(id);
+
             if (task == null) {
-                System.out.println("Erreur : Aucune tâche trouvée avec l'identifiant " + id + ".");
+                System.out.println(
+                        "Erreur : Aucune tâche trouvée avec l'identifiant "
+                                + id + ".");
                 return;
             }
 
-            System.out.println("Tâche sélectionnée : " + task.getTitle() + " (Échéance actuelle : "
-                    + (task.getDueDate() != null ? task.getDueDate() : "Aucune") + ")");
-            System.out.print("Nouvelle date d'échéance (AAAA-MM-JJ) ou tapez 'retirer' pour supprimer l'échéance : ");
+            System.out.println(
+                    "Tâche sélectionnée : " + task.getTitle()
+                            + " (Échéance actuelle : "
+                            + (task.getDueDate() != null
+                                    ? task.getDueDate()
+                                    : "Aucune")
+                            + ")");
+
+            System.out.print(
+                    "Nouvelle date d'échéance (AAAA-MM-JJ) ou tapez "
+                            + "'retirer' pour supprimer l'échéance : ");
             String dateInput = scanner.nextLine().trim();
 
             applyDueDateUpdate(id, dateInput);
         } catch (NumberFormatException e) {
-            System.out.println("Erreur : veuillez saisir un identifiant numérique.");
+            System.out.println(
+                    "Erreur : veuillez saisir un identifiant numérique.");
         }
-
     }
 }
