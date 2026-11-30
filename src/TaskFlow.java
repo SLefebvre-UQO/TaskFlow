@@ -180,8 +180,21 @@ public class TaskFlow {
         }
     }
 
-    // US7 : Méthode du menu pour modifier ou retirer l'échéance d'une tâche
-    // existante
+    private void applyDueDateUpdate(int taskId, String dateInput) {
+        if (dateInput.equalsIgnoreCase("retirer")) {
+            taskManager.updateTaskDueDate(taskId, null);
+        } else if (!dateInput.isEmpty()) {
+            try {
+                LocalDate newDueDate = LocalDate.parse(dateInput);
+                taskManager.updateTaskDueDate(taskId, newDueDate);
+            } catch (DateTimeParseException e) {
+                System.out.println("Erreur : Format de date invalide. Utilisez le format AAAA-MM-JJ.");
+            }
+        } else {
+            System.out.println("Aucune modification effectuée.");
+        }
+    }
+
     private void updateTaskDueDate() {
         System.out.println("\n--- GESTION DES ÉCHÉANCES ---");
         System.out.print("Identifiant de la tâche (0 pour annuler) : ");
@@ -204,20 +217,10 @@ public class TaskFlow {
             System.out.print("Nouvelle date d'échéance (AAAA-MM-JJ) ou tapez 'retirer' pour supprimer l'échéance : ");
             String dateInput = scanner.nextLine().trim();
 
-           applyDueDateUpdate(id, dateInput);
-           private void applyDueDateUpdate(int taskId, String dateInput) {
-        if (dateInput.equalsIgnoreCase("retirer")) {
-            taskManager.updateTaskDueDate(taskId, null);
-        } else if (!dateInput.isEmpty()) {
-            try {
-                LocalDate newDueDate = LocalDate.parse(dateInput);
-                taskManager.updateTaskDueDate(taskId, newDueDate);
-            } catch (DateTimeParseException e) {
-                System.out.println("Erreur : Format de date invalide. Utilisez le format AAAA-MM-JJ.");
-            }
-        } else {
-            System.out.println("Aucune modification effectuée.");
+            applyDueDateUpdate(id, dateInput);
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : veuillez saisir un identifiant numérique.");
         }
-    }
+
     }
 }

@@ -14,29 +14,23 @@ public class TaskManager {
     private int nextId = 1;
 
     public TaskManager() {
-        this.tasks = generateTaskList();
+        this.tasks = loadTasksFromFile();
     }
 
+    private Gson createGson() {
+        return new GsonBuilder()
+                .setPrettyPrinting()
+                .serializeNulls()
+                .registerTypeAdapter(LocalDate.class,
+                        (JsonSerializer<LocalDate>) (src, typeOfSrc, context) -> src == null ? null
+                                : new JsonPrimitive(src.toString()))
+                .registerTypeAdapter(LocalDate.class,
+                        (JsonDeserializer<LocalDate>) (jsonElement, typeOfT, context) -> jsonElement == null ? null
+                                : LocalDate.parse(jsonElement.getAsString()))
+                .create();
+    }
 
-public TaskManager() {
-    this.tasks = generateTaskList();
-}
-
-private Gson createGson() {
-    return new GsonBuilder()
-            .setPrettyPrinting()
-            .serializeNulls()
-            .registerTypeAdapter(LocalDate.class,
-                    (JsonSerializer<LocalDate>) (src, typeOfSrc, context) ->
-                            src == null ? null : new JsonPrimitive(src.toString()))
-            .registerTypeAdapter(LocalDate.class,
-                    (JsonDeserializer<LocalDate>) (jsonElement, typeOfT, context) ->
-                            jsonElement == null ? null : LocalDate.parse(jsonElement.getAsString()))
-            .create();
-}
-
-
-    private List<Task> generateTaskList() {
+    private List<Task> loadTasksFromFile() {
         if (fileExists(JSON_FILE)) {
             try {
                 System.out.println("\nChargement du fichier de données...");
@@ -44,8 +38,7 @@ private Gson createGson() {
                         Files.readAllBytes(Paths.get(JSON_FILE)),
                         StandardCharsets.UTF_8);
 
-                // Configuration de Gson avec adaptateur pour LocalDate (Gson 2.14.0+)
-               Gson gson = createGson();
+                Gson gson = createGson();
 
                 Task[] taskArray = gson.fromJson(json, Task[].class);
                 List<Task> taskList = new ArrayList<>();
