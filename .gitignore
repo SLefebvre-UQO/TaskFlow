@@ -2,8 +2,12 @@
 # Compiled class file
 *.class
 
+# Artifacts
+/target/
+
 # Log file
 *.log
+/logs/
 
 # BlueJ files
 *.ctxt
