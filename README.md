@@ -25,38 +25,18 @@ Les fonctionnalités disponibles sont :
 
 ---
 
-## 3. Prérequis et version du JDK
+## 3. Prérequis
 
-- **JDK 27:** un JDK installé, avec `javac` et `java` accessibles dans le terminal.
-- **Dépendance :** Gson 2.15.0, à télécharger [https://repo1.maven.org/maven2/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar](ici) et à déposer dans `lib/`.
+- JDK 27 installé.
+- Une connexion Internet au premier lancement du Maven Wrapper, pour télécharger Maven et Gson.
 
----
+## 4. Compilation et exécution
 
-## 4. Instructions de compilation et d'exécution
-
-Depuis la racine du projet, dans un terminal :
-
-### Étape 1 : Compilation
+Depuis la racine du projet, construire le JAR exécutable :
 
 ```bash
-javac -encoding UTF-8 -cp "lib/gson-2.15.0.jar" -d bin src/*.java
+./mvnw clean package
 ```
-
-### Étape 2 : Exécution
-
-Bash
-
-```bash
-java -cp "bin:lib/gson-2.15.0.jar" TaskFlow
-```
-
-PowerShell
-
-```powershell
-java -cp "bin;lib/gson-2.15.0.jar" TaskFlow
-```
-
----
 
 ## 5. Exemple d'utilisation
 
