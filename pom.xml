@@ -10,17 +10,16 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>23</maven.compiler.release>
+    <maven.compiler.release>27</maven.compiler.release>
   </properties>
 
-    <dependencies>
+  <dependencies>
     <dependency>
       <groupId>com.google.code.gson</groupId>
       <artifactId>gson</artifactId>
       <version>2.15.0</version>
     </dependency>
 
-    <!-- Bibliothèque pour créer et modifier des fichiers Excel -->
     <dependency>
       <groupId>org.apache.poi</groupId>
       <artifactId>poi-ooxml</artifactId>

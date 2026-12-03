@@ -37,7 +37,7 @@ public class ExcelExporter {
 
             // Titres des colonnes
             String[] headers = {
-                "ID", "Titre", "Priorité", "Échéance", "Statut"
+                    "ID", "Titre", "Priorité", "Échéance", "Statut"
             };
 
             Row headerRow = sheet.createRow(0);
@@ -63,7 +63,7 @@ public class ExcelExporter {
                 row.createCell(3).setCellValue(
                         task.getDueDate() != null
                                 ? task.getDueDate().toString()
-                                : "Aucune");
+                                : null);
 
                 row.createCell(4).setCellValue(
                         task.getStatus().toString());
@@ -94,8 +94,7 @@ public class ExcelExporter {
                             0, headers.length - 1));
 
             // Enregistrer le fichier
-            try (FileOutputStream output =
-                    new FileOutputStream(filePath)) {
+            try (FileOutputStream output = new FileOutputStream(filePath)) {
 
                 workbook.write(output);
             }
