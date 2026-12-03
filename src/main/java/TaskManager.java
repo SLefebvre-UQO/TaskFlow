@@ -59,6 +59,9 @@ public class TaskManager {
         }
         Task newTask = new Task(nextId, title.trim(), priority, dueDate);
         tasks.add(newTask);
+        System.out.println(
+                "\nSuccès : Tâche ajoutée avec l'identifiant " + nextId
+                        + (dueDate != null ? " (Échéance : " + dueDate + ")" : ""));
         nextId++;
         logger.info("Tâche ajoutée avec l'ID {} et priorité {}", newTask.getId(), priority);
         return newTask;
@@ -85,7 +88,15 @@ public class TaskManager {
         Task task = findTaskById(id);
         if (task != null) {
             task.setDueDate(dueDate);
-            logger.info("Date d'échéance mise à jour pour la tâche ID {}", id);
+            if (dueDate == null) {
+                System.out.println(
+                        "Succès : L'échéance de la tâche " + id + " a été retirée.");
+            } else {
+                System.out.println(
+                        "Succès : L'échéance de la tâche " + id
+                                + " a été mise à jour au " + dueDate + ".");
+            }
+            logger.info("Date d'échéance mise à jour pour la tâche ID {} : {}", id, dueDate);
             return true;
         }
         logger.warn("Mise à jour de la date impossible : tâche ID {} introuvable", id);
@@ -100,6 +111,7 @@ public class TaskManager {
                 return true;
             }
             task.setStatus(Task.Status.TERMINEE);
+            System.out.println("Succès : La tâche " + id + " est terminée.");
             logger.info("tâche ID {} marquée comme terminée", id);
             return true;
         }
@@ -115,6 +127,9 @@ public class TaskManager {
         Task task = findTaskById(id);
         if (task != null) {
             task.setPriority(priority);
+            System.out.println(
+                    "Succès : la priorité de la tâche " + id
+                            + " a été modifiée en " + priority + ".");
             logger.info("Priorité mise à jour ({}) pour la tâche ID {}", priority, id);
             return true;
         }

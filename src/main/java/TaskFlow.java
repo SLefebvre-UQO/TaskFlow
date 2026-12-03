@@ -22,11 +22,11 @@ public class TaskFlow {
     public static void main(String[] args) {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
-        logger.info("D\u00e9marrage de TaskFlow");
+        logger.info("Démarrage de TaskFlow");
         TaskFlow app = new TaskFlow();
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            logger.info("Arr\u00eat de TaskFlow via le shutdown hook");
+            logger.info("Arrêt de TaskFlow via le shutdown hook");
             System.out.println("\nFermeture de TaskFlow.");
             System.out.println("Au revoir !");
         }));
@@ -34,7 +34,7 @@ public class TaskFlow {
         try {
             app.run();
         } catch (Exception e) {
-            logger.error("Erreur inattendue lors de l'ex\u00e9cution de TaskFlow", e);
+            logger.error("Erreur inattendue lors de l'exécution de TaskFlow", e);
             app.stop();
         }
     }
@@ -44,10 +44,10 @@ public class TaskFlow {
             try {
                 taskManager.loadTasks();
             } catch (IOException e) {
-                logger.error("Impossible de charger les t\u00e2ches depuis {}", taskManager.getDataFilePath(), e);
+                logger.error("Impossible de charger les tâches depuis {}", taskManager.getDataFilePath(), e);
             }
         } else {
-            logger.info("Aucun fichier de donn\u00e9es trouv\u00e9 ({}), d\u00e9marrage avec une liste vide",
+            logger.info("Aucun fichier de données trouvé ({}), démarrage avec une liste vide",
                     taskManager.getDataFilePath());
         }
     }
@@ -60,7 +60,7 @@ public class TaskFlow {
             displayMenu();
             System.out.print("\nVotre choix : ");
             if (!scanner.hasNextLine()) {
-                logger.info("Fin de l'entr\u00e9e standard d\u00e9tect\u00e9e, arr\u00eat de TaskFlow");
+                logger.info("Fin de l'entrée standard détectée, arrêt de TaskFlow");
                 running = false;
                 continue;
             }
@@ -96,13 +96,13 @@ public class TaskFlow {
                     break;
 
                 case "0":
-                    logger.info("Fermeture demand\u00e9e par l'utilisateur");
+                    logger.info("Fermeture demandée par l'utilisateur");
                     running = false;
                     break;
 
                 default:
-                    logger.warn("Option de menu invalide s\u00e9lectionn\u00e9e : {}", menuSelection);
-                    System.out.println("Choix invalide. Veuillez r\u00e9essayer.");
+                    logger.warn("Option de menu invalide sélectionnée : {}", menuSelection);
+                    System.out.println("Choix invalide. Veuillez réessayer.");
             }
         }
     }
@@ -114,7 +114,7 @@ public class TaskFlow {
 
     private void displayMenu() {
         System.out.println("=================================");
-        System.out.println("  TASKFLOW - Gestion des t\u00e2ches  ");
+        System.out.println("  TASKFLOW - Gestion des tâches  ");
         System.out.println("=================================");
         System.out.println("1. Ajouter une tâche");
         System.out.println("2. Afficher les tâches");
@@ -141,22 +141,22 @@ public class TaskFlow {
     }
 
     private void addTask() {
-        System.out.println("\n--- AJOUTER UNE T\u00c2CHE ---");
-        System.out.print("Titre de la t\u00e2che (obligatoire) : ");
+        System.out.println("\n--- AJOUTER UNE TÂCHE ---");
+        System.out.print("Titre de la tâche (obligatoire) : ");
         String titre = scanner.nextLine().trim();
 
         if (titre.isEmpty()) {
-            logger.warn("Ajout de t\u00e2che annul\u00e9 : titre vide");
-            System.out.println("Erreur : Le titre est obligatoire. Ajout annul\u00e9.");
+            logger.warn("Ajout de tâche annulé : titre vide");
+            System.out.println("Erreur : Le titre est obligatoire. Ajout annulé.");
             return;
         }
 
         System.out.print(
-                "Priorit\u00e9 ["
+                "Priorité ["
                         + Task.Priority.BASSE.getSelectionCode() + ": Basse, "
                         + Task.Priority.NORMALE.getSelectionCode() + ": Normale, "
                         + Task.Priority.ELEVEE.getSelectionCode()
-                        + ": \u00c9lev\u00e9e] (D\u00e9faut = "
+                        + ": Élevée] (Défaut = "
                         + Task.Priority.NORMALE.getSelectionCode() + ") : ");
 
         String prioritySelection = scanner.nextLine().trim();
@@ -168,8 +168,8 @@ public class TaskFlow {
             priority = Task.Priority.fromSelectionCode(prioritySelection);
 
             if (priority == null) {
-                logger.warn("Ajout de t\u00e2che annul\u00e9 : code de priorit\u00e9 invalide ({})", prioritySelection);
-                System.out.println("Erreur : Priorit\u00e9 invalide. Ajout annul\u00e9.");
+                logger.warn("Ajout de tâche annulé : code de priorité invalide ({})", prioritySelection);
+                System.out.println("Erreur : Priorité invalide. Ajout annulé.");
                 return;
             }
         }
@@ -184,9 +184,9 @@ public class TaskFlow {
             try {
                 dueDate = LocalDate.parse(dueDateSelection);
             } catch (DateTimeParseException e) {
-                logger.warn("Ajout de t\u00e2che annul\u00e9 : format de date invalide ({})", dueDateSelection);
+                logger.warn("Ajout de tâche annulé : format de date invalide ({})", dueDateSelection);
                 System.out.println(
-                        "Erreur : Format de date incorrect (AAAA-MM-JJ attendu). Ajout annul\u00e9.");
+                        "Erreur : Format de date incorrect (AAAA-MM-JJ attendu). Ajout annulé.");
                 return;
             }
         }
@@ -195,7 +195,7 @@ public class TaskFlow {
     }
 
     private void updateTaskPriority() {
-        System.out.print("Identifiant de la t\u00e2che : ");
+        System.out.print("Identifiant de la tâche : ");
         String input = scanner.nextLine().trim();
 
         int id;
@@ -203,27 +203,27 @@ public class TaskFlow {
         try {
             id = Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            logger.warn("Modification de priorit\u00e9 annul\u00e9e : identifiant non num\u00e9rique ({})", input);
+            logger.warn("Modification de priorité annulée : identifiant non numérique ({})", input);
             System.out.println(
-                    "Erreur : veuillez saisir un identifiant num\u00e9rique.");
+                    "Erreur : veuillez saisir un identifiant numérique.");
             return;
         }
 
-        System.out.println("Nouvelle priorit\u00e9 :");
+        System.out.println("Nouvelle priorité :");
         System.out.println(
                 Task.Priority.BASSE.getSelectionCode() + ". Basse");
         System.out.println(
                 Task.Priority.NORMALE.getSelectionCode() + ". Normale");
         System.out.println(
-                Task.Priority.ELEVEE.getSelectionCode() + ". \u00c9lev\u00e9e");
+                Task.Priority.ELEVEE.getSelectionCode() + ". Élevée");
         System.out.print("Votre choix : ");
 
         String prioritySelection = scanner.nextLine().trim();
         Task.Priority priority = Task.Priority.fromSelectionCode(prioritySelection);
 
         if (priority == null) {
-            logger.warn("Modification de priorit\u00e9 annul\u00e9e : choix invalide ({})", prioritySelection);
-            System.out.println("Erreur : choix de priorit\u00e9 invalide.");
+            logger.warn("Modification de priorité annulée : choix invalide ({})", prioritySelection);
+            System.out.println("Erreur : choix de priorité invalide.");
             return;
         }
 
@@ -231,7 +231,7 @@ public class TaskFlow {
     }
 
     private void completeTask() {
-        System.out.print("Identifiant de la t\u00e2che \u00e0 terminer (0 pour annuler) : ");
+        System.out.print("Identifiant de la tâche à terminer (0 pour annuler) : ");
         String input = scanner.nextLine().trim();
 
         try {
@@ -244,9 +244,9 @@ public class TaskFlow {
             taskManager.completeTask(id);
 
         } catch (NumberFormatException e) {
-            logger.warn("Compl\u00e9tion de t\u00e2che annul\u00e9e : identifiant non num\u00e9rique ({})", input);
+            logger.warn("Complétion de tâche annulée : identifiant non numérique ({})", input);
             System.out.println(
-                    "Erreur : veuillez saisir un identifiant num\u00e9rique.");
+                    "Erreur : veuillez saisir un identifiant numérique.");
         }
     }
 
@@ -277,14 +277,14 @@ public class TaskFlow {
 
             } catch (DateTimeParseException e) {
                 logger.warn(
-                        "Mise \u00e0 jour d'\u00e9ch\u00e9ance ignor\u00e9e pour la t\u00e2che ID {} : format invalide ({})",
+                        "Mise à jour d'échéance ignorée pour la tâche ID {} : format invalide ({})",
                         taskId, dateInput);
                 System.out.println(
                         "Erreur : Format de date invalide. Utilisez le format AAAA-MM-JJ.");
             }
 
         } else {
-            System.out.println("Aucune modification effectu\u00e9e.");
+            System.out.println("Aucune modification effectuée.");
         }
     }
 
@@ -304,16 +304,16 @@ public class TaskFlow {
             Task task = taskManager.findTaskById(id);
 
             if (task == null) {
-                logger.warn("Gestion d'\u00e9ch\u00e9ance annul\u00e9e : t\u00e2che ID {} introuvable", id);
+                logger.warn("Gestion d'échéance annulée : tâche ID {} introuvable", id);
                 System.out.println(
-                        "Erreur : Aucune t\u00e2che trouv\u00e9e avec l'identifiant "
+                        "Erreur : Aucune tâche trouvée avec l'identifiant "
                                 + id + ".");
                 return;
             }
 
             System.out.println(
-                    "T\u00e2che s\u00e9lectionn\u00e9e : " + task.getTitle()
-                            + " (\u00c9ch\u00e9ance actuelle : "
+                    "Tâche sélectionnée : " + task.getTitle()
+                            + " (Échéance actuelle : "
                             + (task.getDueDate() != null
                                     ? task.getDueDate()
                                     : "Aucune")
@@ -328,9 +328,9 @@ public class TaskFlow {
             applyDueDateUpdate(id, dateInput);
 
         } catch (NumberFormatException e) {
-            logger.warn("Gestion d'\u00e9ch\u00e9ance annul\u00e9e : identifiant non num\u00e9rique ({})", inputId);
+            logger.warn("Gestion d'échéance annulée : identifiant non numérique ({})", inputId);
             System.out.println(
-                    "Erreur : veuillez saisir un identifiant num\u00e9rique.");
+                    "Erreur : veuillez saisir un identifiant numérique.");
         }
     }
 
