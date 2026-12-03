@@ -1,3 +1,4 @@
+
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
@@ -39,24 +40,35 @@ public class TaskFlow {
                 case "1":
                     addTask();
                     break;
+
                 case "2":
                     taskManager.displayTasks();
                     break;
+
                 case "3":
                     completeTask();
                     break;
+
                 case "4":
                     updateTaskPriority();
                     break;
+
                 case "5":
                     updateTaskDueDate();
                     break;
+
                 case "6":
                     taskManager.saveTasks();
                     break;
+
+                case "7":
+                    exportTasksToExcel();
+                    break;
+
                 case "0":
                     running = false;
                     break;
+
                 default:
                     System.out.println("Choix invalide. Veuillez réessayer.");
             }
@@ -77,6 +89,7 @@ public class TaskFlow {
         System.out.println("4. Modifier la priorité d'une tâche");
         System.out.println("5. Gérer / Modifier l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
+        System.out.println("7. Exporter les tâches vers Excel");
         System.out.println("0. Quitter");
         System.out.println("=================================");
     }
@@ -115,6 +128,7 @@ public class TaskFlow {
 
         System.out.print(
                 "Échéance (AAAA-MM-JJ, appuyez sur Entrée pour ignorer) : ");
+
         String dueDateSelection = scanner.nextLine().trim();
         LocalDate dueDate = null;
 
@@ -155,7 +169,8 @@ public class TaskFlow {
         System.out.print("Votre choix : ");
 
         String prioritySelection = scanner.nextLine().trim();
-        Task.Priority priority = Task.Priority.fromSelectionCode(prioritySelection);
+        Task.Priority priority =
+                Task.Priority.fromSelectionCode(prioritySelection);
 
         if (priority == null) {
             System.out.println("Erreur : choix de priorité invalide.");
@@ -177,6 +192,7 @@ public class TaskFlow {
             }
 
             taskManager.completeTask(id);
+
         } catch (NumberFormatException e) {
             System.out.println(
                     "Erreur : veuillez saisir un identifiant numérique.");
@@ -186,14 +202,17 @@ public class TaskFlow {
     private void applyDueDateUpdate(int taskId, String dateInput) {
         if (dateInput.equalsIgnoreCase("retirer")) {
             taskManager.updateTaskDueDate(taskId, null);
+
         } else if (!dateInput.isEmpty()) {
             try {
                 LocalDate newDueDate = LocalDate.parse(dateInput);
                 taskManager.updateTaskDueDate(taskId, newDueDate);
+
             } catch (DateTimeParseException e) {
                 System.out.println(
                         "Erreur : Format de date invalide. Utilisez le format AAAA-MM-JJ.");
             }
+
         } else {
             System.out.println("Aucune modification effectuée.");
         }
@@ -202,6 +221,7 @@ public class TaskFlow {
     private void updateTaskDueDate() {
         System.out.println("\n--- GESTION DES ÉCHÉANCES ---");
         System.out.print("Identifiant de la tâche (0 pour annuler) : ");
+
         String inputId = scanner.nextLine().trim();
 
         try {
@@ -231,12 +251,36 @@ public class TaskFlow {
             System.out.print(
                     "Nouvelle date d'échéance (AAAA-MM-JJ) ou tapez "
                             + "'retirer' pour supprimer l'échéance : ");
+
             String dateInput = scanner.nextLine().trim();
 
             applyDueDateUpdate(id, dateInput);
+
         } catch (NumberFormatException e) {
             System.out.println(
                     "Erreur : veuillez saisir un identifiant numérique.");
         }
+    }
+
+    // Exportation des tâches vers un fichier Excel
+    private void exportTasksToExcel() {
+        System.out.println("\n--- EXPORTER LES TÂCHES VERS EXCEL ---");
+
+        System.out.print(
+                "Nom du fichier Excel (exemple : taches.xlsx) : ");
+
+        String fileName = scanner.nextLine().trim();
+
+        if (fileName.isEmpty()) {
+            fileName = "taches.xlsx";
+        }
+
+        if (!fileName.toLowerCase().endsWith(".xlsx")) {
+            fileName += ".xlsx";
+        }
+
+        ExcelExporter exporter = new ExcelExporter();
+
+        exporter.exportTasks(taskManager.getTasks(), fileName);
     }
 }
