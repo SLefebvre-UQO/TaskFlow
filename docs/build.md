@@ -24,7 +24,7 @@ Les coordonnées Maven identifient le projet :
 
 - `groupId` : `ca.inf1763.equipe18`, identifiant de l’équipe;
 - `artifactId` : `taskflow`, nom de l’artefact;
-- `version` : `1.1.0-SNAPSHOT`, version de développement.
+- `version` : `1.1.0`, version de développement.
 
 La section `properties` définit l’encodage UTF-8, la version Java cible (`27`) et les propriétés de version réutilisées pour Apache POI et Log4j.
 
@@ -61,7 +61,7 @@ Sous Windows PowerShell :
 Les principales branches déclarées et transitives sont résumées ci-dessous :
 
 ```text
-ca.inf1763.equipe18:taskflow:jar:1.1.0-SNAPSHOT
+ca.inf1763.equipe18:taskflow:jar:1.1.0
 +- com.google.code.gson:gson:2.15.0
 |  \- com.google.errorprone:error_prone_annotations:2.50.0
 +- ch.qos.logback:logback-classic:1.5.36
@@ -117,13 +117,13 @@ Le `maven-shade-plugin` est lié à la phase `package`. Son objectif `shade` ras
 Le JAR exécutable est créé ici :
 
 ```text
-target/taskflow-1.1.0-SNAPSHOT.jar
+target/taskflow-1.1.0.jar
 ```
 
 Lancez-le avec :
 
 ```bash
-java -jar target/taskflow-1.1.0-SNAPSHOT.jar
+java -jar target/taskflow-1.1.0.jar
 ```
 
 `dependency:tree` est un objectif Maven indépendant : il affiche les dépendances résolues et leur portée, sans lancer le cycle de création du JAR.
