@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -56,8 +57,7 @@ public class TaskManager {
             logger.warn("Tentative d'ajout d'une tâche avec un titre vide");
             return null;
         }
-
-        Task newTask = new Task(nextId, title, priority, dueDate);
+        Task newTask = new Task(nextId, title.trim(), priority, dueDate);
         tasks.add(newTask);
         nextId++;
         logger.info("Tâche ajoutée avec l'ID {} et priorité {}", newTask.getId(), priority);
@@ -69,15 +69,13 @@ public class TaskManager {
     }
 
     public List<Task> getTasks() {
-        return tasks;
+        return Collections.unmodifiableList(tasks);
     }
 
     public Task findTaskById(int id) {
-        if (tasks != null) {
-            for (Task t : tasks) {
-                if (t.getId() == id) {
-                    return t;
-                }
+        for (Task t : tasks) {
+            if (t.getId() == id) {
+                return t;
             }
         }
         return null;
@@ -114,7 +112,6 @@ public class TaskManager {
             logger.warn("Mise à jour de priorité ignorée pour la tâche ID {} : priorité nulle", id);
             return false;
         }
-
         Task task = findTaskById(id);
         if (task != null) {
             task.setPriority(priority);
