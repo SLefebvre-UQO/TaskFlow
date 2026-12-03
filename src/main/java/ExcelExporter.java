@@ -1,16 +1,19 @@
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
-
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class ExcelExporter {
+    private static final Logger logger = LoggerFactory.getLogger(TaskFlow.class);
 
     public boolean exportTasks(List<Task> tasks, String filePath) {
 
         if (tasks == null) {
             System.out.println("Erreur : aucune liste de tâches disponible.");
+            logger.error("Erreur : aucune liste de tâches disponible.");
             return false;
         }
 
@@ -100,6 +103,9 @@ public class ExcelExporter {
 
             System.out.println(
                     "Exportation réussie : " + filePath);
+            logger.info(
+                    "Exportation réussie : {}",
+                    filePath);
 
             return true;
 
@@ -108,6 +114,10 @@ public class ExcelExporter {
             System.out.println(
                     "Erreur lors de l'exportation Excel : "
                             + e.getMessage());
+            logger.error(
+                    "Erreur lors de l'exportation Excel : "
+                            + e.getMessage(),
+                    e);
 
             return false;
         }

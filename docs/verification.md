@@ -1,27 +1,176 @@
-# Rapport de vérification - TaskFlow
+# Vérification de TaskFlow 1.1.0
 
-**Date d'exécution :** 2026-10-30  
-**Environnement :** Windows, Java/Javac SDK 27.
+Date : 2026-12-03
 
-## Scénarios exécutés
+Les vérifications ci-dessous sont manuelles ou scriptées.
 
-| ID   | Données et actions                                                                                                                                                                                      | Résultat attendu                                                                                       | Résultat observé                                                                                                                                                            | Conclusion |
-| :--- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------- |
-| V-01 | Compilation de tous les fichiers Java de `src/` avec Gson, vers un répertoire temporaire.                                                                                                               | Compilation sans erreur.                                                                               | Compilation terminée avec le code de sortie `0`.                                                                                                                            | Réussi     |
-| V-02 | Démarrage sans fichier de données, puis choix `0`.                                                                                                                                                      | Démarrer avec une liste vide et quitter normalement.                                                   | Message indiquant qu'aucun fichier n'existe et que la liste est vide; code de sortie `0`.                                                                                   | Réussi     |
-| V-03 | Création avec titre vide; nouvelle tentative avec priorité `4`; nouvelle tentative avec date `2026-02-30`; puis création valide « Préparer le rapport », priorité `3`, échéance `2026-11-01`.           | Refuser les trois entrées invalides; créer la tâche valide avec un identifiant et les valeurs saisies. | Messages de refus observés pour le titre, la priorité et la date. La tâche valide a été créée; son contenu apparaît ensuite dans le fichier JSON sauvegardé.                | Réussi     |
-| V-04 | Sur la tâche `1` : afficher la liste; terminer l'identifiant inconnu `999`; régler la priorité à `1`; modifier l'échéance en `2026-12-01`, puis la retirer; terminer la tâche; sauvegarder (choix `6`). | Refuser l'identifiant inconnu; appliquer les modifications; écrire l'état final dans le JSON.          | Message d'erreur pour l'identifiant `999`. Le JSON final contient l'ID `1`, le titre « Préparer le rapport », la priorité `BASSE`, `dueDate: null` et le statut `TERMINEE`. | Réussi     |
-| V-05 | Redémarrage avec le JSON sauvegardé; afficher les tâches puis quitter.                                                                                                                                  | Recharger la tâche avec ses dernières valeurs.                                                         | La liste affiche la tâche avec la priorité « Basse », l'échéance « Aucune » et le statut « Terminée »; code de sortie `0`.                                                  | Réussi     |
-| V-06 | Démarrage avec `data/tasks.json` contenant exactement `not-json`.                                                                                                                                       | Interrompre le démarrage, signaler le fichier illisible et ne pas le modifier.                         | Message d'erreur et d'interruption; code de sortie `1`; le contenu du fichier est resté `not-json`.                                                                         | Réussi     |
-| V-07 | Créer une tâche en mémoire puis choisir `0` sans sélectionner la sauvegarde.                                                                                                                            | Fermer normalement; aucune sauvegarde automatique n'est attendue.                                      | Code de sortie `0`; aucun fichier `data/tasks.json` n'a été créé.                                                                                                           | Réussi     |
+## Environnement
 
-## Conclusions
+- JDK : 27.0.1
+- Système : Windows, PowerShell
+- Référence : sources Java du tag GitHub `v1.0.0`, ensuite compilées.
+- Version vérifiée : JAR `taskflow-1.1.0.jar`.
 
-Les scénarios exécutés couvrent l'ajout et la validation des tâches, l'affichage, la gestion d'identifiants inconnus, la modification de priorité et d'échéance, le marquage comme terminé, la sauvegarde, le rechargement, l'absence de fichier, le fichier corrompu et la sortie. Tous les scénarios ci-dessus ont donné le résultat attendu.
+## 1. Non-régression par rapport à v1.0.0
 
-Aucune suite de tests automatisés n'a été trouvée dans le dépôt lors de cette vérification; les résultats consignés proviennent d'essais CLI effectués manuellement et de l'inspection du JSON généré.
+**Données utilisées :** liste vide au départ. Le même scénario a été joué sur la référence v1.0.0 et sur le JAR Maven actuel :
 
-## Anomalies et limites non corrigées
+```text
+1
+Rapport de test
+3
+2026-12-15
+2
+4
+1
+1
+5
+1
+2026-12-20
+3
+1
+6
+0
+```
 
-- **Sauvegarde non automatique :** les modifications en mémoire sont perdues si l'utilisateur quitte sans choisir l'option `6`. Ce comportement a été observé et est cohérent avec la sauvegarde explicite actuelle.
-- **Fonctionnalités absentes :** il n'est pas possible de supprimer une tâche ni de modifier son titre, car ce n'est pas demandé dans l'énoncé du projet.
+Ce scénario ajoute une tâche, l’affiche, modifie sa priorité et son échéance, la marque comme terminée, puis sauvegarde les données.
+
+**Résultat attendu :** les opérations fonctionnent et la tâche sauvegardée possède les mêmes valeurs dans les deux versions.
+
+**Résultat observé :** les deux programmes se terminent avec le code 0. Les fichiers JSON sauvegardés sont identiques. Les sorties console sont identiques.
+
+**Conclusion :** réussite; comportement et données vérifiés.
+
+## 2. Rechargement des données de v1.0.0
+
+**Données utilisées :** fichier `data/tasks.json` généré et sauvegardé par le programme v1.0.0 avec deux tâches :
+
+```json
+[
+  {
+    "id": 1,
+    "title": "MP1 preserved",
+    "priority": "NORMALE",
+    "dueDate": "2026-12-05",
+    "status": "A_FAIRE"
+  },
+  {
+    "id": 2,
+    "title": "MP1 done",
+    "priority": "ELEVEE",
+    "dueDate": null,
+    "status": "TERMINEE"
+  }
+]
+```
+
+Le JAR actuel a chargé les tâches, les a affichées, puis les a sauvegardées avec les choix `2`, `6`, `0`.
+
+**Résultat attendu :** les tâches et leurs champs sont conservés après le rechargement et la sauvegarde.
+
+**Résultat observé :** les deux tâches ont été chargées et le JSON sauvegardé par le JAR actuel correspond exactement au fichier produit par v1.0.0.
+
+**Conclusion :** réussite.
+
+## 3. Construction et démarrage du JAR
+
+**Données utilisées :** copie propre de `pom.xml`, `mvnw`, `mvnw.cmd`, `.mvn/` et `src/`, sans dossier `target/`. Construction avec JDK 27.
+
+Commande lancée dans PowerShell :
+
+```powershell
+.\mvnw.cmd clean package
+```
+
+Commande prévue pour Bash ou macOS/Linux :
+
+```bash
+./mvnw clean package
+```
+
+**Résultat attendu :** la construction réussit et le JAR exécutable démarre avec Java.
+
+**Résultat observé :** Maven affiche `BUILD SUCCESS` et produit `target/taskflow-1.1.0.jar`. Le JAR démarre avec Java et se ferme normalement.
+
+**Conclusion :** réussite; construction et démarrage réussis dans une copie propre.
+
+## 4. JAR de la release GitHub
+
+**Données utilisées :** JAR téléchargé depuis la release GitHub [`v1.1.0`](https://github.com/SLefebvre-UQO/TaskFlow/releases/download/v1.1.0/taskflow-1.1.0.jar), lancé avec Java 27.
+
+**Résultat attendu :** le JAR démarre sans installation de Maven ni ajout manuel de dépendances.
+
+**Résultat observé :** le JAR de la release a démarré avec la commande `java -jar taskflow-1.1.0.jar` et a affiché le menu de TaskFlow.
+
+**Conclusion :** réussite; le JAR publié dans la release `v1.1.0` démarre avec Java seul.
+
+## 5. Export Excel nominal
+
+**Données utilisées :** deux tâches de test :
+
+- `Excel Alpha`, priorité Normale, échéance `2026-12-10`, statut À faire;
+- `Excel Beta`, priorité Élevée, sans échéance, statut Terminée.
+
+L’export a été lancé avec les choix `7`, `verification-export.xlsx`, `0`.
+
+**Résultat attendu :** un classeur contient l’en-tête et les deux tâches avec leurs valeurs.
+
+**Résultat observé :** le fichier `verification-export.xlsx` est créé. La lecture du classeur confirme les lignes suivantes :
+
+```text
+ID | Titre       | Priorité | Échéance   | Statut
+1  | Excel Alpha | Normale  | 2026-12-10 | À faire
+2  | Excel Beta  | Élevée   |            | Terminée
+```
+
+**Conclusion :** réussite; contenu vérifié et ouverture dans Excel fonctionnelle.
+
+## 6. Export d’une liste vide
+
+**Données utilisées :** liste de tâches vide. L’export a été lancé avec les choix `7`, Entrée, `0`, en conservant le nom par défaut.
+
+**Résultat attendu :** le comportement documenté pour une liste vide est respecté.
+
+**Résultat observé :** `taches.xlsx` est créé et contient uniquement l’en-tête.
+
+**Conclusion :** réussite.
+
+## 7. Échec d’export
+
+**Données utilisées :** liste vide et chemin de sortie invalide :
+
+```text
+parent-inexistant/sous-dossier/export.xlsx
+```
+
+**Résultat attendu :** un message d’erreur clair s’affiche, l’échec est journalisé, aucun succès n’est annoncé et aucun fichier n’est créé.
+
+**Résultat observé :** le message d’erreur s’affiche et l’événement `ERROR` apparaît dans `logs/taskflow.log`. Aucun message de succès n’est affiché et le fichier n’existe pas.
+
+**Conclusion :** réussite.
+
+## 8. Journalisation
+
+**Données utilisées :** démarrage, chargement et affichage d’une tâche de test, puis fermeture. Le titre de cette tâche sert de valeur témoin pour vérifier qu’il n’est pas enregistré dans le journal.
+
+**Résultat attendu :** les événements de l’application sont écrits dans `logs/taskflow.log`, sans titre de tâche ni autre contenu personnel. Les messages du logger ne sont pas affichés dans la console.
+
+**Résultat observé :** le journal contient les événements de démarrage, chargement, ajout, mise à jour de priorité, mise à jour d’échéance, complétion, sauvegarde et arrêt. Les messages de journalisation ne sont pas affichés dans la console.
+
+**Conclusion :** réussite.
+
+## 9. Absence de message Log4j lors d’un export
+
+**Données utilisées :** exécution d’un export Excel nominal avec le JAR reconstruit.
+
+**Résultat attendu :** aucun message Log4j n’apparaît dans la console.
+
+**Résultat observé :** aucun message contenant `log4j` n’a été détecté dans la sortie console de l’export.
+
+**Conclusion :** réussite.
+
+## Bilan
+
+Toutes les vérifications prévues ont réussi. Les scénarios rejoués produisent les mêmes résultats que la référence v1.0.0, et les données sauvegardées sont préservées.
+
+La construction a réussi depuis un clone neuf et le JAR de la release GitHub `v1.1.0` démarre avec Java seul. Les exports Excel nominaux et vides ont été vérifiés dans Excel ou LibreOffice. L’échec d’export est signalé clairement et journalisé, sans annoncer de succès. Les événements attendus sont consignés dans `logs/taskflow.log`, sans données personnelles ni messages Log4j dans la console.
