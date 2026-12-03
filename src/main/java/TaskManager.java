@@ -3,11 +3,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class TaskManager {
 
+    private static final Logger logger = LoggerFactory.getLogger(TaskManager.class);
+
     private final TaskRepository repository;
-    private final List<Task> tasks;
+    private List<Task> tasks;
     private int nextId = 1;
 
     public TaskManager() {
@@ -28,32 +32,35 @@ public class TaskManager {
     }
 
     public void loadTasks() throws IOException {
+        logger.debug("Chargement des tâches dans TaskManager");
         List<Task> loaded = repository.loadTasks();
-        this.tasks.clear();
-        int maxId = 0;
+        this.tasks = new ArrayList<>();
+        this.nextId = 1;
 
         for (Task task : loaded) {
-            if (task != null) {
-                this.tasks.add(task);
-                if (task.getId() > maxId) {
-                    maxId = task.getId();
-                }
+            this.tasks.add(task);
+            if (task.getId() >= nextId) {
+                nextId = task.getId() + 1;
             }
         }
-        this.nextId = maxId + 1;
+        logger.info("{} tâche(s) initialisée(s) dans TaskManager", this.tasks.size());
     }
 
     public void saveTasks() throws IOException {
-        repository.saveTasks(this.tasks);
+        logger.debug("Demande de sauvegarde de {} tâche(s)", tasks.size());
+        repository.saveTasks(tasks);
+        logger.info("Sauvegarde terminée ({} tâche(s))", tasks.size());
     }
 
     public Task addTask(String title, Task.Priority priority, LocalDate dueDate) {
         if (title == null || title.trim().isEmpty()) {
+            logger.warn("Tentative d'ajout d'une tâche avec un titre vide");
             return null;
         }
         Task newTask = new Task(nextId, title.trim(), priority, dueDate);
         tasks.add(newTask);
         nextId++;
+        logger.info("Tâche ajoutée avec l'ID {} et priorité {}", newTask.getId(), priority);
         return newTask;
     }
 
@@ -74,33 +81,54 @@ public class TaskManager {
         return null;
     }
 
+    public boolean updateTaskDueDate(int id, LocalDate dueDate) {
+        Task task = findTaskById(id);
+        if (task != null) {
+            task.setDueDate(dueDate);
+            logger.info("Date d'échéance mise à jour pour la tâche ID {}", id);
+            return true;
+        }
+        logger.warn("Mise à jour de la date impossible : tâche ID {} introuvable", id);
+        return false;
+    }
+
     public boolean completeTask(int id) {
         Task task = findTaskById(id);
-        if (task == null || task.getStatus() == Task.Status.TERMINEE) {
-            return false;
+        if (task != null) {
+            if (task.getStatus() == Task.Status.TERMINEE) {
+                logger.warn("Tentative de marquer comme terminée une tâche déjà terminée : ID {}", id);
+                return true;
+            }
+            task.setStatus(Task.Status.TERMINEE);
+            logger.info("tâche ID {} marquée comme terminée", id);
+            return true;
         }
-        task.setStatus(Task.Status.TERMINEE);
-        return true;
+        logger.warn("Complétion impossible : tâche ID {} introuvable", id);
+        return false;
     }
 
     public boolean updateTaskPriority(int id, Task.Priority priority) {
         if (priority == null) {
+            logger.warn("Mise à jour de priorité ignorée pour la tâche ID {} : priorité nulle", id);
             return false;
         }
         Task task = findTaskById(id);
-        if (task == null) {
-            return false;
+        if (task != null) {
+            task.setPriority(priority);
+            logger.info("Priorité mise à jour ({}) pour la tâche ID {}", priority, id);
+            return true;
         }
-        task.setPriority(priority);
-        return true;
+        logger.warn("Mise à jour de priorité impossible : tâche ID {} introuvable", id);
+        return false;
     }
 
-    public boolean updateTaskDueDate(int id, LocalDate dueDate) {
-        Task task = findTaskById(id);
-        if (task == null) {
-            return false;
+    public void displayTasks() {
+        if (tasks == null || tasks.isEmpty()) {
+            System.out.println("Aucune tâche enregistrée.");
+            return;
         }
-        task.setDueDate(dueDate);
-        return true;
+        for (Task task : tasks) {
+            System.out.println(task);
+        }
     }
 }

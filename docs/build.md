@@ -1,4 +1,4 @@
-# Build Maven de TaskFlow
+﻿# Build Maven de TaskFlow
 
 ## Structure du projet
 
@@ -7,37 +7,46 @@ TaskFlow/
 ├── .mvn/wrapper/          Configuration du Maven Wrapper
 ├── mvnw                   Script du wrapper pour Linux et macOS
 ├── mvnw.cmd               Script du wrapper pour Windows
-├── pom.xml                Configuration du projet et du build Maven
+├── pom.xml                Coordonnées, dépendances et configuration du build
 ├── src/main/java/         Sources Java de l’application
+├── src/main/resources/    Ressources, dont la configuration Logback
+├── data/                  Données JSON
 ├── docs/                  Documentation du projet
-├── data/                  Données JSON de l’application
+├── logs/                  Journaux générés à l’exécution
 └── target/                Fichiers générés par Maven
 ```
 
-Le dossier `target/` est généré pendant le build et ignoré par Git.
+`target/` contient les classes compilées et le JAR produit. `logs/` reçoit les journaux de l’application. Ces deux dossiers sont ignorés par Git.
 
-## Rôle des éléments du `pom.xml`
+## Rôle du `pom.xml`
 
-Le POM identifie le projet avec les coordonnées Maven suivantes :
+Les coordonnées Maven identifient le projet :
 
-- `groupId` : `ca.inf1763.equipe18`, identifiant de l’équipe ou de l’organisation;
+- `groupId` : `ca.inf1763.equipe18`, identifiant de l’équipe;
 - `artifactId` : `taskflow`, nom de l’artefact;
-- `version` : `1.1.0-SNAPSHOT`, version de développement du projet.
+- `version` : `1.1.0-SNAPSHOT`, version de développement.
 
-La section `properties` configure l’encodage des sources en UTF-8 et indique à Maven de compiler pour le JDK 27 avec `maven.compiler.release`.
+La section `properties` définit l’encodage UTF-8, la version Java cible (`27`) et les propriétés de version réutilisées pour Apache POI et Log4j.
 
-La section `dependencies` déclare Gson 2.15.0. Maven le récupère automatiquement; il n’est pas nécessaire de télécharger son JAR ni de l’ajouter manuellement au classpath.
+La section `dependencies` déclare les bibliothèques dont l’application a besoin :
 
-La section `build/plugins` configure les outils du build :
+- Gson pour lire et écrire les données JSON;
+- Apache POI pour exporter les tâches dans un fichier Excel;
+- Logback comme implémentation de journalisation;
+- `log4j-to-slf4j` pour rediriger les messages Log4j d’Apache POI vers SLF4J et Logback.
 
-- `maven-compiler-plugin` 3.14.1 compile les sources Java;
-- `maven-shade-plugin` 3.6.2 assemble l’application et ses dépendances dans un JAR exécutable. Sa configuration définit `TaskFlow` comme classe principale du manifeste.
+Aucune portée n’étant précisée dans ces déclarations, Maven utilise la portée `compile`.
 
-Les versions des dépendances et des plugins sont indiquées explicitement afin de rendre le build plus prévisible que si Maven choisissait ses valeurs par défaut.
+La section `build/plugins` configure les outils de compilation et de création de l’artefact :
 
-## Dépendances
+- `maven-compiler-plugin` 3.14.1 compile les sources selon la version Java configurée;
+- `maven-shade-plugin` 3.6.2 assemble l’application et ses dépendances dans un JAR exécutable. Le manifeste désigne `TaskFlow` comme classe principale.
 
-Pour afficher l’arbre des dépendances, exécutez :
+Les versions sont fixées dans le POM pour rendre les builds plus prévisibles. Gson 2.15.0 est la version retenue pour la sérialisation JSON. Apache POI 5.4.0 fournit l’export Excel. La version Log4j 2.24.3 est centralisée dans une propriété afin que le pont `log4j-to-slf4j` utilise la même version que l’API Log4j résolue avec POI. Logback 1.5.36 fournit l’implémentation SLF4J utilisée par l’application.
+
+## Dépendances et arbre Maven
+
+Pour afficher l’arbre complet réellement résolu par Maven, exécutez :
 
 ```bash
 ./mvnw dependency:tree
@@ -49,18 +58,43 @@ Sous Windows PowerShell :
 .\mvnw.cmd dependency:tree
 ```
 
-La sortie correspondant au POM actuel est :
+Les principales branches déclarées et transitives sont résumées ci-dessous :
 
 ```text
 ca.inf1763.equipe18:taskflow:jar:1.1.0-SNAPSHOT
-\- com.google.code.gson:gson:jar:2.15.0:compile
++- com.google.code.gson:gson:2.15.0
+|  \- com.google.errorprone:error_prone_annotations:2.50.0
++- ch.qos.logback:logback-classic:1.5.36
+|  +- ch.qos.logback:logback-core:1.5.36
+|  \- org.slf4j:slf4j-api:2.0.17
++- org.apache.poi:poi-ooxml:5.4.0
+|  +- org.apache.poi:poi:5.4.0
+|  |  +- commons-codec:commons-codec:1.17.1
+|  |  +- org.apache.commons:commons-collections4:4.4
+|  |  +- org.apache.commons:commons-math3:3.6.1
+|  |  +- commons-io:commons-io:2.18.0
+|  |  +- com.zaxxer:SparseBitSet:1.3
+|  |  \- org.apache.logging.log4j:log4j-api:2.24.3
+|  +- org.apache.poi:poi-ooxml-lite:5.4.0
+|  +- org.apache.xmlbeans:xmlbeans:5.3.0
+|  +- org.apache.commons:commons-compress:1.27.1
+|  +- commons-io:commons-io:2.18.0
+|  +- com.github.virtuald:curvesapi:1.08
+|  \- org.apache.commons:commons-collections4:4.4
+\- org.apache.logging.log4j:log4j-to-slf4j:2.24.3
+   +- org.apache.logging.log4j:log4j-api:2.24.3
+   \- org.slf4j:slf4j-api:2.0.17
 ```
 
-Gson est une dépendance directe de TaskFlow : le code l’utilise pour lire et écrire les fichiers JSON. La portée `compile` indique qu’elle est nécessaire à la compilation et à l’exécution.
+Les dépendances écrites directement dans le POM sont directes. Les bibliothèques sous une autre dépendance sont transitives : Maven les ajoute parce qu’une bibliothèque du projet en a besoin. `slf4j-api` n’est pas déclaré directement; il est amené par Logback et par le pont Log4j vers SLF4J. Maven ne conserve qu’une seule version résolue de chaque dépendance.
 
-L’arbre ne montre pas de dépendance transitive pour Gson dans cette configuration. Le plugin Shade inclut Gson dans le JAR livré, ce qui le rend plus volumineux qu’un JAR contenant uniquement les classes de TaskFlow, mais permet de le lancer sans fournir séparément le JAR de Gson.
+La portée `compile` indique que les bibliothèques sont nécessaires à la compilation et à l’exécution. Le Shade Plugin les inclut dans le JAR livré. Apache POI et ses bibliothèques associées augmentent donc la taille de l’artefact, mais permettent d’exécuter l’application sans fournir séparément les JAR de dépendances.
 
-La version 2.15.0 est celle déclarée par le projet. La fixer dans le POM permet de construire le projet avec cette version précise de Gson.
+## Problème Log4j et solution retenue
+
+Apache POI utilise l’API Log4j 2 pour ses journaux internes. L’API seule ne fournit pas d’implémentation; en l’absence de backend configuré, Log4j peut afficher un avertissement comme « Log4j2 could not find a logging implementation ».
+
+La solution retenue est `log4j-to-slf4j`, qui redirige les appels Log4j vers SLF4J. Logback, configuré dans `src/main/resources/logback.xml`, est l’implémentation utilisée pour écrire les journaux dans `logs/taskflow.log`. Cette configuration centralise les journaux dans une même implémentation. [Documentation de journalisation d’Apache POI](https://poi.apache.org/components/logging.html)
 
 ## Cycle de vie et création du JAR
 
@@ -76,21 +110,20 @@ Sous Windows PowerShell :
 .\mvnw.cmd clean package
 ```
 
-La commande exécute deux phases Maven :
+`clean` supprime les anciens fichiers générés dans `target/`. `package` exécute les étapes précédentes du cycle de vie Maven par défaut, dont la compilation, puis prépare l’artefact.
 
-1. `clean` supprime les fichiers de build précédents, notamment le contenu de `target/`.
-2. `package` suit le cycle de vie par défaut : les ressources sont préparées, les sources compilées, les tests sont compilés et exécutés s’il y en a, puis l’artefact est empaqueté.
+Le `maven-shade-plugin` est lié à la phase `package`. Son objectif `shade` rassemble les classes de TaskFlow et les dépendances nécessaires dans le JAR. Le transformateur du manifeste inscrit `TaskFlow` comme classe principale.
 
-Le `maven-shade-plugin` est lié à la phase `package`. Son objectif `shade` rassemble les classes du projet et les dépendances nécessaires, puis inscrit `TaskFlow` dans le manifeste du JAR comme classe principale. Le résultat est :
+Le JAR exécutable est créé ici :
 
 ```text
 target/taskflow-1.1.0-SNAPSHOT.jar
 ```
 
-Lancez l’application avec :
+Lancez-le avec :
 
 ```bash
 java -jar target/taskflow-1.1.0-SNAPSHOT.jar
 ```
 
-`dependency:tree` est un objectif Maven exécuté séparément; il affiche les dépendances sans lancer le cycle de packaging.
+`dependency:tree` est un objectif Maven indépendant : il affiche les dépendances résolues et leur portée, sans lancer le cycle de création du JAR.
