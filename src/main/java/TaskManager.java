@@ -3,6 +3,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -73,6 +75,17 @@ public class TaskManager {
 
     public List<Task> getTasks() {
         return Collections.unmodifiableList(tasks);
+    }
+
+    public List<Task> getOverdueTasks(LocalDate referenceDate) {
+        Objects.requireNonNull(referenceDate, "La date de référence est obligatoire.");
+        return tasks.stream()
+                .filter(task -> task.getStatus() == Task.Status.A_FAIRE)
+                .filter(task -> {
+                    LocalDate dueDate = task.getDueDate();
+                    return dueDate != null && dueDate.isBefore(referenceDate);
+                })
+                .toList();
     }
 
     public Task findTaskById(int id) {
