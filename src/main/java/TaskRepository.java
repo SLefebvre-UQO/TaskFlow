@@ -25,12 +25,17 @@ public class TaskRepository {
     private final Gson gson;
 
     public TaskRepository() {
-        this(JSON_FILE);
+        this(defaultFilePath());
     }
 
     public TaskRepository(String filePath) {
         this.filePath = filePath;
         this.gson = createGson();
+    }
+
+    private static String defaultFilePath() {
+        String path = System.getenv("TASKFLOW_DONNEES");
+        return path == null || path.isBlank() ? JSON_FILE : path;
     }
 
     private Gson createGson() {

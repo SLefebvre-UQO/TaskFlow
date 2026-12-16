@@ -18,6 +18,10 @@
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
+# Docker
+.env
+exports/
+
 # Package Files #
 *.jar
 *.war

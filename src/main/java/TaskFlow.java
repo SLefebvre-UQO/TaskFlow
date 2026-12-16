@@ -1,8 +1,11 @@
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.Locale;
 import java.util.Scanner;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -347,12 +350,35 @@ public class TaskFlow {
             fileName = "taches.xlsx";
         }
 
-        if (!fileName.toLowerCase().endsWith(".xlsx")) {
+        if (!fileName.toLowerCase(Locale.ROOT).endsWith(".xlsx")) {
             fileName += ".xlsx";
         }
 
-        ExcelExporter exporter = new ExcelExporter();
+        Path filePath;
+        try {
+            filePath = resolveExportPath(fileName);
+        } catch (IOException | IllegalArgumentException e) {
+            logger.error("Impossible de préparer l'export Excel", e);
+            System.out.println("Erreur lors de l'exportation Excel : " + e.getMessage());
+            return;
+        }
 
-        exporter.exportTasks(taskManager.getTasks(), fileName);
+        ExcelExporter exporter = new ExcelExporter();
+        exporter.exportTasks(taskManager.getTasks(), filePath.toString());
+    }
+
+    private Path resolveExportPath(String fileName) throws IOException {
+        Path file = Path.of(fileName);
+        String directory = System.getenv("TASKFLOW_EXPORTS");
+
+        if (directory == null || directory.isBlank()) {
+            return file;
+        }
+
+        if (file.getRoot() != null || file.getNameCount() != 1 || fileName.contains("\\")) {
+            throw new IllegalArgumentException("Saisissez uniquement un nom de fichier Excel.");
+        }
+        Path exportDirectory = Files.createDirectories(Path.of(directory));
+        return exportDirectory.resolve(file);
     }
 }
