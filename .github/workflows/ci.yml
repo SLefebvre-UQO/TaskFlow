@@ -1,0 +1,46 @@
+name: CI TaskFlow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v7
+
+      - name: Installer Java 27 avec cache Maven
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version: "27"
+          cache: "maven"
+
+      - name: Compiler, tester et vérifier avec Maven
+        run: ./mvnw -B verify -Dmaven.compiler.release=27
+
+      - name: Exécuter un scénario avec le JAR en environnement test
+        env:
+          APP_ENV: test
+          RAPPORTS_CLE: ${{ secrets.RAPPORTS_CLE_TEST }}
+        run: |
+          JAR=$(ls target/*.jar | grep -v 'original-' | head -n 1)
+          java -jar "$JAR" < verification/scenarios/smoke.in > target/scenario.out
+          diff -u verification/scenarios/smoke.expected target/scenario.out
+
+      - name: Publier le JAR en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target/*.jar
+
+      - name: Publier le rapport JaCoCo en artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: target/site/jacoco/

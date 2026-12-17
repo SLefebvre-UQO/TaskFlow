@@ -1,0 +1,16 @@
+=================================
+  TASKFLOW - Gestion des tâches  
+=================================
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer / Modifier l'échéance d'une tâche
+6. Sauvegarder les données
+7. Exporter les tâches vers Excel
+0. Quitter
+=================================
+
+Votre choix : 
+Fermeture de TaskFlow.
+Au revoir !
