@@ -22,7 +22,7 @@ jobs:
           cache: 'maven'
 
       - name: Compiler, tester et vérifier avec Maven
-        run: ./mvnw -B verify
+        run: ./mvnw -B verify -Dmaven.compiler.release=21
 
       - name: Exécuter un scénario avec le JAR en environnement test
         env:
