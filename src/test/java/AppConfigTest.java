@@ -1,4 +1,5 @@
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
@@ -7,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class AppConfigTest {
 
     @Test
+    @DisplayName("L'environnement par défaut est 'dev'")
     void defaultEnvironmentIsDev() {
         Map<String, String> env = Map.of("RAPPORTS_CLE", "cle-test");
         AppConfig config = AppConfig.load(env, new Properties());
@@ -15,6 +17,7 @@ class AppConfigTest {
     }
 
     @Test
+    @DisplayName("Le fichier .env à priorité sur les valeurs de l'application par défaut")
     void environmentFileOverridesBaseProperties() {
         Map<String, String> env = new HashMap<>();
         env.put("APP_ENV", "prod");
@@ -26,6 +29,7 @@ class AppConfigTest {
     }
 
     @Test
+    @DisplayName("Le fichier .env à priorité sur les valeurs d'environnement par défaut")
     void priorityOrderSystemPropertyOverridesEnvAndFiles() {
         Map<String, String> env = new HashMap<>();
         env.put("APP_ENV", "test");
@@ -40,12 +44,15 @@ class AppConfigTest {
     }
 
     @Test
+    @DisplayName("Erreur lancée quand RAPPORTS_CLE est manquant ou vide")
     void throwsWhenReportsKeyIsMissingOrBlank() {
         assertThrows(IllegalStateException.class, () -> AppConfig.load(Map.of(), new Properties()));
-        assertThrows(IllegalStateException.class, () -> AppConfig.load(Map.of("RAPPORTS_CLE", "   "), new Properties()));
+        assertThrows(IllegalStateException.class,
+                () -> AppConfig.load(Map.of("RAPPORTS_CLE", "   "), new Properties()));
     }
 
     @Test
+    @DisplayName("Erreur lancée quand la valeur APP_ENV est inconnue")
     void throwsWhenAppEnvIsUnknown() {
         Map<String, String> env = Map.of("APP_ENV", "staging", "RAPPORTS_CLE", "cle-test");
         assertThrows(IllegalArgumentException.class, () -> AppConfig.load(env, new Properties()));
