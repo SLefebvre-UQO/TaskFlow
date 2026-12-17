@@ -2,9 +2,9 @@ name: CI TaskFlow
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
@@ -12,14 +12,14 @@ jobs:
 
     steps:
       - name: Récupérer le dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Installer Java 21 avec cache Maven
-        uses: actions/setup-java@v4
+      - name: Installer Java 27 avec cache Maven
+        uses: actions/setup-java@v6
         with:
-          distribution: 'temurin'
-          java-version: '21'
-          cache: 'maven'
+          distribution: "temurin"
+          java-version: "27"
+          cache: "maven"
 
       - name: Compiler, tester et vérifier avec Maven
         run: ./mvnw -B verify -Dmaven.compiler.release=21
