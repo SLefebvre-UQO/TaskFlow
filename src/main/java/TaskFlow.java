@@ -14,10 +14,12 @@ public class TaskFlow {
 
     private static final Logger logger = LoggerFactory.getLogger(TaskFlow.class);
 
+    private final AppConfig config;
     private final TaskManager taskManager;
     private final Scanner scanner;
 
-    public TaskFlow() {
+    public TaskFlow(AppConfig config) {
+        this.config = config;
         this.taskManager = new TaskManager();
         this.scanner = new Scanner(System.in);
     }
@@ -25,8 +27,18 @@ public class TaskFlow {
     public static void main(String[] args) {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
-        logger.info("Démarrage de TaskFlow");
-        TaskFlow app = new TaskFlow();
+
+        AppConfig config;
+        try {
+            config = AppConfig.load();
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.err.println("Erreur de configuration : " + e.getMessage());
+            System.exit(1);
+            return;
+        }
+
+        logger.info("Démarrage de TaskFlow (environnement : {})", config.getEnvironment());
+        TaskFlow app = new TaskFlow(config);
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             logger.info("Arrêt de TaskFlow via le shutdown hook");
@@ -369,7 +381,9 @@ public class TaskFlow {
 
     private Path resolveExportPath(String fileName) throws IOException {
         Path file = Path.of(fileName);
-        String directory = System.getenv("TASKFLOW_EXPORTS");
+        String directory = (config != null && config.getExportsPath() != null && !config.getExportsPath().isBlank())
+                ? config.getExportsPath()
+                : System.getenv("TASKFLOW_EXPORTS");
 
         if (directory == null || directory.isBlank()) {
             return file;
