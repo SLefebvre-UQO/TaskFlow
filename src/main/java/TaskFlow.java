@@ -400,18 +400,18 @@ public class TaskFlow {
     }
 
     private void generateTaskSummary() {
-    TaskReportService reportService = new TaskReportService();
+        TaskReportService reportService = new TaskReportService();
 
-    String summary = reportService.generateSummary(
-            taskManager.getTasks(),
-            LocalDate.now());
+        String summary = reportService.generateSummary(
+                taskManager.getTasks(),
+                LocalDate.now());
 
-    System.out.println(summary);
+        System.out.println(summary);
 
-    String simulation = reportService.simulateSend(
-            config.getReportsUrl(),
-            config.getReportsKey());
+        String simulation = reportService.simulateSend(
+                config.getReportsUrl(),
+                config.getReportsKey());
 
-    System.out.println(simulation);
-}
+        System.out.println(simulation);
+    }
 }
