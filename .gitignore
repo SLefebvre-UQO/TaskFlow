@@ -48,3 +48,6 @@ replay_pid*
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+# Word temp files
+ ~$*.docx
