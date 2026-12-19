@@ -109,7 +109,9 @@ public class TaskFlow {
                 case "7":
                     exportTasksToExcel();
                     break;
-
+                case "8":
+                    generateTaskSummary();
+                    break;
                 case "0":
                     logger.info("Fermeture demandée par l'utilisateur");
                     running = false;
@@ -138,6 +140,7 @@ public class TaskFlow {
         System.out.println("5. Gérer / Modifier l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
         System.out.println("7. Exporter les tâches vers Excel");
+        System.out.println("8. Générer le résumé des tâches");
         System.out.println("0. Quitter");
         System.out.println("=================================");
     }
@@ -394,5 +397,21 @@ public class TaskFlow {
         }
         Path exportDirectory = Files.createDirectories(Path.of(directory));
         return exportDirectory.resolve(file);
+    }
+
+    private void generateTaskSummary() {
+        TaskReportService reportService = new TaskReportService();
+
+        String summary = reportService.generateSummary(
+                taskManager.getTasks(),
+                LocalDate.now());
+
+        System.out.println(summary);
+
+        String simulation = reportService.simulateSend(
+                config.getReportsUrl(),
+                config.getReportsKey());
+
+        System.out.println(simulation);
     }
 }
