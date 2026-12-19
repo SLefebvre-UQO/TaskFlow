@@ -20,7 +20,7 @@ public class TaskFlow {
 
     public TaskFlow(AppConfig config) {
         this.config = config;
-        this.taskManager = new TaskManager();
+        this.taskManager = new TaskManager(new TaskRepository(config.getDataPath()));
         this.scanner = new Scanner(System.in);
     }
 

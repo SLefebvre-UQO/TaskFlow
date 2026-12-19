@@ -1,8 +1,8 @@
-# Organisation du projet TaskFlow
+# Organisation du projet TaskFlow 1.2.0
 
 ## Objectif et équipe
 
-TaskFlow est développé en équipe dans le cadre des mini-projets du cours. Le travail est suivi dans le backlog GitHub. Les Issues décrivent les éléments à réaliser et les pull requests documentent leur intégration.
+TaskFlow est développé par l'équipe 18 dans le cadre des mini-projets du cours INF1763. Le travail est suivi dans GitHub Projects. Les Issues décrivent les éléments à réaliser et les pull requests documentent leur intégration.
 
 | Membre                | Rôle et contributions                                      |
 | --------------------- | ---------------------------------------------------------- |
@@ -14,7 +14,7 @@ Les contributions individuelles indiquées dans les tableaux correspondent aux I
 
 ## Backlog du mini-projet 1
 
-Le backlog complet est suivi sur GitHub Projects. Les tests manuels des 12 récits ont été effectués et ceux-ci sont terminés selon le suivi de l'équipe. Le tableau présente leurs statuts; veillez à les synchroniser avec GitHub Projects.
+Le backlog complet est suivi sur GitHub Projects. Les tests manuels des 12 récits ont été effectués et ceux-ci sont terminés selon le suivi de l'équipe.
 
 | Identifiant | Titre                                             | Priorité | Estimation | État    |
 | :---------- | :------------------------------------------------ | :------- | :--------- | :------ |
@@ -68,14 +68,38 @@ Les priorités utilisent le champ **Priority** déjà disponible dans le projet 
 | Ramatoulaye Bah       | US-16, US-17 et US-18        |
 | Aissatou Billy Diallo | US-19, US-20 et US-21        |
 
+## Backlog du mini-projet 3
+
+Le mini-projet 3 couvre la livraison de TaskFlow 1.2.0. Il introduit les tests automatisés, Docker, la configuration par environnement, l'intégration continue, la simulation de rapports et la documentation finale. Les priorités et estimations de planification sont suivies dans GitHub Projects. L'US-31 est estimée à 3 points.
+
+| Identifiant | Élément du backlog | État | Contribution principale | Issue | Pull request |
+| --- | --- | --- | --- | --- | --- |
+| US-23 | Mettre en place JUnit et JaCoCo et couvrir les règles de TaskFlow | Terminé | Sébastien Lefebvre | [#52](https://github.com/SLefebvre-UQO/TaskFlow/issues/52) | [#61](https://github.com/SLefebvre-UQO/TaskFlow/pull/61) |
+| US-24 | Conteneuriser TaskFlow et conserver ses données et ses exports | Terminé | Sébastien Lefebvre | [#53](https://github.com/SLefebvre-UQO/TaskFlow/issues/53) | [#62](https://github.com/SLefebvre-UQO/TaskFlow/pull/62) |
+| US-25 | Rédiger les sections de démarrage, architecture, tests et Docker de la documentation TaskFlow | Terminé | Aissatou Billy Diallo | [#54](https://github.com/SLefebvre-UQO/TaskFlow/issues/54) | [#65](https://github.com/SLefebvre-UQO/TaskFlow/pull/65) |
+| US-26 | Configurer TaskFlow par environnement et vérifier les secrets obligatoires | Terminé | Ramatoulaye Bah | [#55](https://github.com/SLefebvre-UQO/TaskFlow/issues/55) | [#63](https://github.com/SLefebvre-UQO/TaskFlow/pull/63) |
+| US-27 | Mettre en place le pipeline GitHub Actions, le scénario de vérification et les artefacts | Terminé | Ramatoulaye Bah | [#56](https://github.com/SLefebvre-UQO/TaskFlow/issues/56) | [#64](https://github.com/SLefebvre-UQO/TaskFlow/pull/64) |
+| US-28 | Documenter la configuration par environnement et le pipeline GitHub Actions | Terminé | Ramatoulaye Bah | [#57](https://github.com/SLefebvre-UQO/TaskFlow/issues/57) | [#68](https://github.com/SLefebvre-UQO/TaskFlow/pull/68) |
+| US-29 | Ajouter le résumé des tâches et la simulation d'envoi de rapports | Terminé | Aissatou Billy Diallo | [#58](https://github.com/SLefebvre-UQO/TaskFlow/issues/58) | [#66](https://github.com/SLefebvre-UQO/TaskFlow/pull/66) |
+| US-30 | Publier l'image Docker TaskFlow sur GitHub Container Registry (GHCR) | Terminé | Aissatou Billy Diallo | [#59](https://github.com/SLefebvre-UQO/TaskFlow/issues/59) | [#67](https://github.com/SLefebvre-UQO/TaskFlow/pull/67) |
+| US-31 | Finaliser le document Word, le README et la livraison de TaskFlow 1.2.0 | Terminé | Sébastien Lefebvre | [#60](https://github.com/SLefebvre-UQO/TaskFlow/issues/60) | [PR de la branche de finalisation](https://github.com/SLefebvre-UQO/TaskFlow/pulls?q=is%3Apr+head%3Adocs%2Fus-31-finalization) |
+
+### Contributions au mini-projet 3
+
+| Membre | Issues réalisées | Principales contributions |
+| --- | --- | --- |
+| Sébastien Lefebvre | US-23, US-24 et US-31 | JUnit, JaCoCo, conteneurisation, intégration des sections Word et finalisation de la livraison |
+| Ramatoulaye Bah | US-26, US-27 et US-28 | Configuration par environnement, pipeline CI et documentation associée |
+| Aissatou Billy Diallo | US-25, US-29 et US-30 | Sections initiales de la documentation, résumé et simulation de rapports, publication sur GHCR |
+
 ## Définition de « terminé »
 
-Un élément du backlog est considéré comme terminé lorsque :
+Un élément du backlog est considéré comme terminé lorsque les conditions suivantes sont satisfaites.
 
-- les critères d’acceptation de l’Issue sont satisfaits;
-- les vérifications manuelles prévues sont effectuées;
-- le code est soumis dans une pull request et révisé;
-- la pull request est fusionnée dans la branche de référence;
+- les critères d’acceptation de l’Issue sont satisfaits.
+- les vérifications manuelles et les tests automatisés pertinents sont effectués.
+- le code est soumis dans une pull request et révisé.
+- les contrôles CI réussissent avant la fusion dans la branche de référence.
 - la documentation concernée est mise à jour.
 
 ## Itérations et versions
@@ -84,6 +108,12 @@ Le travail du mini-projet 1 a été organisé en deux itérations. La première 
 
 Le mini-projet 2 a ajouté les refactorings R1 à R6, l’automatisation du build Maven, la journalisation et l’export Excel. Les Issues correspondantes et leurs pull requests sont répertoriées dans le tableau du backlog du mini-projet 2.
 
+Le mini-projet 3 produit la version 1.2.0. Les récits US-23 à US-31 regroupent les améliorations de qualité logicielle, d'exploitation et de livraison. Le JAR de référence est `taskflow-1.2.0.jar` et le workflow de publication fournit une image Docker sur GHCR, identifiée par le numéro du run et le SHA du commit. Le dossier `docs/` réunit la documentation finale, dont [Documentation_TaskFlow.docx](Documentation_TaskFlow.docx).
+
 ## Ajustements du processus
 
 Le suivi des tâches, de leur état et de leur priorité est effectué dans le projet GitHub. Les décisions de réalisation sont reliées aux Issues et aux pull requests correspondantes. Les estimations servent à comparer la taille relative des éléments et à organiser le travail de l’équipe.
+
+Les pull requests vers `main` déclenchent les contrôles GitHub Actions. Le pipeline compile l'application avec Java 27, exécute les tests Maven, compare la sortie d'un scénario CLI à la sortie attendue et fournit le JAR et le rapport JaCoCo en artefacts. Après un push sur `main` et la réussite du job de construction, le pipeline publie l'image sur GHCR.
+
+Les membres travaillent sur des branches associées aux Issues, effectuent les vérifications avant intégration et utilisent les résultats des contrôles pour les revues. La version finale réunit le code, les preuves de vérification et les instructions nécessaires à la construction, au lancement, à la mise à jour et au retour arrière.
